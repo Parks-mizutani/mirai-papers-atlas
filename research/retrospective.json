@@ -1,0 +1,346 @@
+[
+  {
+    "id": "climate-model-retrospective-1970-2030",
+    "category": "climate",
+    "categoryLabel": "気候・環境",
+    "title": "過去の気候モデル予測の「答え合わせ」：1970–2007年の論文予測 vs 観測実績 (1970–2030)",
+    "subtitle": "Hausfather et al. (2020) が検証した歴史的モデル群（Hansen 1981 / Hansen 1988 / IPCC FAR）とNASA GISTEMP実績・AR6近未来予測",
+    "unit": "°C (1970年基準変化量)",
+    "yAxisLabel": "1970年比の世界平均気温変化 (°C)",
+    "logScale": false,
+    "forecastStartYear": 2025,
+    "horizonYear": 2030,
+    "headlineStat": {
+      "year": 2024,
+      "valueText": "14 / 17 モデル一致",
+      "deltaText": "実排出量補正後、過去50年のモデル群は観測値（2024年 +1.25°C）と統計的に整合"
+    },
+    "tags": [
+      "答え合わせあり",
+      "複数論文比較",
+      "信頼区間あり"
+    ],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": true,
+    "summary": "Hausfather et al. (2020) は、1970〜2007年に公表された17の歴史的気候モデル予測（Hansen 1981・1988、IPCC第一次評価報告書FAR等）をNASA GISTEMPやHadCRUT等の観測記録と事後検証した。生の時間軸比較でも17本中10本が観測と一致し、さらに実際に排出された温室効果ガス強制力の差異を補正した検証（implied TCR評価）では、17本中14本が実測の温暖化トレンドと統計的に区別できない高い予測精度を示していたことが判明した。2024年までの観測実績（1970年比+1.25°C）はこれらの歴史的モデルの延長線上に位置し、IPCC AR6（SSP2-4.5）でも2030年前後に同+1.25°C（産業革命前比約+1.5°C）へ達すると見込まれている。",
+    "divergenceNote": "Hansen et al. (1988) Scenario BやIPCC FAR (1990) の生予測が観測（約0.18–0.19°C/10年）よりやや高め（約0.26–0.30°C/10年）に推移した主因は、気候感度の過大評価ではなく、モントリオール議定書によるCFC規制やメタン増加鈍化など「想定した将来の排出・強制力シナリオ」と現実とのズレにある。一方、Hansen et al. (1981) の約0.15–0.17°C/10年トレンドは観測実績と極めて近接した軌跡を描いた。",
+    "assumptions": [
+      "観測実績はNASA GISTEMP v4の1951–1980年基準年平均偏差から1970年値（+0.03°C）を差し引き、1970年=0.00°C基準に統一。",
+      "各過去論文の予測曲線は、Hausfather et al. (2020) 等で評価された10年あたり昇温率（Hansen 1981: 約0.16°C/10年、Hansen 1988 Scenario B: 約0.26°C/10年、IPCC FAR BAU: 約0.30°C/10年［範囲0.20–0.50°C］）を各論文の公表年観測水準に接続して算出。",
+      "2025–2030年の将来予測はIPCC AR6 WG1（SSP2-4.5）の2021–2040年評価値（産業革命前比+1.5°C、90%範囲1.2–1.8°C）から1970年基準へのオフセット（-0.25°C）を差し引いて連続化。"
+    ],
+    "caveat": "NASA GISTEMP v4の特定年値（1970, 1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2022, 2023, 2024）は実測値に基づく。各過去モデルのプロット点は公表トレンド率に基づく線形再構成であり、2025〜2030年はIPCC AR6の20年平均評価値（2030年中央）へ向けた滑らかな補間である。また2023–2024年の観測急騰にはエルニーニョ現象等の自然変動が含まれる。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Evaluating the Performance of Past Climate Model Projections",
+        "authors": "Hausfather, Z., Drake, H. F., Abbott, T., & Schmidt, G. A.",
+        "year": 2020,
+        "venue": "Geophysical Research Letters",
+        "peerReviewed": true,
+        "doi": "10.1029/2019GL085378",
+        "url": "https://doi.org/10.1029/2019GL085378",
+        "methodTag": "過去予測17本の事後検証",
+        "keyAssumption": "時間対気温トレンド（ΔT/Δt）および強制力あたり昇温率（implied TCR: ΔT/ΔF）の両指標で1970–2007年のモデル群を観測データと統計比較。"
+      },
+      {
+        "id": "p2",
+        "title": "Climate Impact of Increasing Atmospheric Carbon Dioxide",
+        "authors": "Hansen, J., Johnson, D., Lacis, A., Lebedeff, S., Lee, P., Rind, D., & Russell, G.",
+        "year": 1981,
+        "venue": "Science",
+        "peerReviewed": true,
+        "doi": "10.1126/science.213.4511.957",
+        "url": "https://doi.org/10.1126/science.213.4511.957",
+        "methodTag": "1次元放射対流気候モデル",
+        "keyAssumption": "エネルギー消費成長シナリオ（低成長〜高成長）に基づくCO2増加と、それに伴う約0.13–0.17°C/10年の長期的昇温を予測。"
+      },
+      {
+        "id": "p3",
+        "title": "Global climate changes as forecast by Goddard Institute for Space Studies three-dimensional model",
+        "authors": "Hansen, J., Fung, I., Lacis, A., Rind, D., Lebedeff, S., Ruedy, R., Russell, G., & Stone, P.",
+        "year": 1988,
+        "venue": "Journal of Geophysical Research: Atmospheres",
+        "peerReviewed": true,
+        "doi": "10.1029/JD093iD08p09341",
+        "url": "https://doi.org/10.1029/JD093iD08p09341",
+        "methodTag": "3次元大気大循環モデル (GISS Model II)",
+        "keyAssumption": "Scenario Bは温室効果ガスの線形増加と大規模火山噴火を想定し、1988–2017年にかけて約0.26°C/10年の昇温を見積もった。"
+      },
+      {
+        "id": "p4",
+        "title": "Climate Change: The IPCC Scientific Assessment (First Assessment Report, Working Group I)",
+        "authors": "IPCC (Houghton, J. T., Jenkins, G. J., & Ephraums, J. J., eds.)",
+        "year": 1990,
+        "venue": "Cambridge University Press / IPCC",
+        "peerReviewed": true,
+        "doi": "",
+        "url": "https://www.ipcc.ch/report/ar1/wg1/",
+        "methodTag": "エネルギーバランスモデル統合評価",
+        "keyAssumption": "Business-as-Usual（SA90）排出経路において、21世紀にかけて約0.3°C/10年（不確実性幅0.2–0.5°C/10年）の気温上昇を予測。"
+      },
+      {
+        "id": "p5",
+        "title": "Climate Change 2021: The Physical Science Basis (AR6 WG1)",
+        "authors": "IPCC (Masson-Delmotte, V. et al., eds.)",
+        "year": 2021,
+        "venue": "Cambridge University Press / IPCC",
+        "peerReviewed": true,
+        "doi": "10.1017/9781009157896",
+        "url": "https://doi.org/10.1017/9781009157896",
+        "methodTag": "CMIP6マルチモデル統合評価",
+        "keyAssumption": "SSP2-4.5中間シナリオのもとで2021–2040年の世界平均気温が産業革命前比+1.5°C（1.2–1.8°C）に達すると評価。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s_gistemp_obs",
+        "label": "観測実績（NASA GISTEMP v4、1970年基準）",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 1970, "value": 0.0 },
+          { "year": 1975, "value": -0.04 },
+          { "year": 1980, "value": 0.23 },
+          { "year": 1985, "value": 0.09 },
+          { "year": 1990, "value": 0.42 },
+          { "year": 1995, "value": 0.42 },
+          { "year": 2000, "value": 0.39 },
+          { "year": 2005, "value": 0.65 },
+          { "year": 2010, "value": 0.68 },
+          { "year": 2015, "value": 0.87 },
+          { "year": 2020, "value": 0.98 },
+          { "year": 2022, "value": 0.86 },
+          { "year": 2023, "value": 1.14 },
+          { "year": 2024, "value": 1.25 }
+        ]
+      },
+      {
+        "id": "s_hansen_1981",
+        "label": "1981年論文予測（Hansen et al., 1981）",
+        "paperId": "p2",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 1981, "value": 0.23 },
+          { "year": 1990, "value": 0.37 },
+          { "year": 2000, "value": 0.53 },
+          { "year": 2010, "value": 0.69 },
+          { "year": 2020, "value": 0.85 },
+          { "year": 2024, "value": 0.91 },
+          { "year": 2030, "value": 1.01 }
+        ]
+      },
+      {
+        "id": "s_hansen_1988_b",
+        "label": "1988年論文予測（Hansen Scenario B）",
+        "paperId": "p3",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 1988, "value": 0.3 },
+          { "year": 1995, "value": 0.48 },
+          { "year": 2000, "value": 0.61 },
+          { "year": 2005, "value": 0.74 },
+          { "year": 2010, "value": 0.87 },
+          { "year": 2015, "value": 1.0 },
+          { "year": 2020, "value": 1.13 },
+          { "year": 2024, "value": 1.24 },
+          { "year": 2030, "value": 1.39 }
+        ]
+      },
+      {
+        "id": "s_ipcc_far_1990",
+        "label": "1990年予測（IPCC FAR BAU）",
+        "paperId": "p4",
+        "kind": "pessimistic",
+        "dashed": true,
+        "points": [
+          { "year": 1990, "value": 0.42 },
+          { "year": 2000, "value": 0.72, "low": 0.62, "high": 0.92 },
+          { "year": 2010, "value": 1.02, "low": 0.82, "high": 1.42 },
+          { "year": 2020, "value": 1.32, "low": 1.02, "high": 1.92 },
+          { "year": 2030, "value": 1.62, "low": 1.22, "high": 2.42 }
+        ]
+      },
+      {
+        "id": "s_ipcc_ar6_forward",
+        "label": "最新予測（IPCC AR6 SSP2-4.5）",
+        "paperId": "p5",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2020, "value": 0.98 },
+          { "year": 2025, "value": 1.12, "low": 0.85, "high": 1.4 },
+          { "year": 2030, "value": 1.25, "low": 0.95, "high": 1.55 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "genome-sequencing-cost-2030",
+    "category": "demographics",
+    "categoryLabel": "人口・医療",
+    "title": "ヒトゲノム解読コストの推移：ムーアの法則との乖離と100ドルゲノム時代 (2001–2030)",
+    "subtitle": "NHGRI実測コスト vs ムーアの法則（仮定基準線）および超高スループット世代による2030年予測",
+    "unit": "USD",
+    "yAxisLabel": "ヒトゲノム1件あたりの解読コスト (USD・対数)",
+    "logScale": true,
+    "forecastStartYear": 2025,
+    "horizonYear": 2030,
+    "headlineStat": {
+      "year": 2022,
+      "valueText": "$525 (2001年比 1/180,000)",
+      "deltaText": "2008年以降のNGS革新でムーアの法則から約87倍以上下方乖離し、試薬コストは100ドル圏へ"
+    },
+    "tags": [
+      "答え合わせあり",
+      "対数スケール",
+      "複数論文比較"
+    ],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": true,
+    "summary": "米国NHGRI（国立ヒトゲノム研究所）のWetterstrandによる長期追跡データでは、ヒトゲノム1件の解読コストは2001年9月の約9,526万ドルから2007年10月の約715万ドルまで半導体集積度の経験則（ムーアの法則）とほぼ同等のペースで低下していた。しかし2008年の次世代シーケンシング（NGS）本格導入を機にコストは指数関数的に急落し、2015年に約1,245ドル、2022年5月に525ドルへとムーアの法則予測値（約4.56万ドル）を大きく引き離した。Stephens et al. (2015) はこの超ムーアの法則的な価格破壊が2025年までに年間最大40エクサバイト級のデータ爆発を招くと予測し、Harlé et al. (2026) は複数プラットフォームの競合によって30×ヒトゲノムの試薬コストが100ドル未満に迫る新局面を分析している。",
+    "divergenceNote": "試薬・消耗品単価のヘッドライン（NovaSeq Xの約200ドルや新興プラットフォームの約100ドル）と、臨床現場の「総所有コスト（TCO）」には依然として大きな開きがある。Schwarze et al. (2020) のマイクロコスティング研究は、検体前処理・バイオインフォマティクス解析・人件費・臨床報告までを含めた英国NHSでの完全臨床原価が1症例あたり約6,841〜7,050ポンドに達し、1,000ドル試薬水準を大きく上回ることを実証した。2030年に向けても「試薬100ドル」と「研究コア・臨床全工程コスト」の二重構造が続く。",
+    "assumptions": [
+      "NHGRI実測系列（2001–2022年）はWetterstrand (NHGRI GSP) が公表した各年代表月（主に9–10月、2022年は5月最終値）の生産センター実コストを使用。",
+      "ムーアの法則仮定基準線はNHGRIの標準定義に従い、NGS転換直前の2007年10月実績（$7,147,571）を起点に24か月ごとにコストが半減する軌道として算出。",
+      "2023–2030年予測は、Harlé et al. (2026) 報告の30×ゲノム消耗品価格（$100–$200）と研究・臨床生産の全工程コスト（装置償却・前処理・解析含む）を区別して構成。"
+    ],
+    "caveat": "2001–2022年のNHGRI実績値は公表データ点の直接プロットである（2013–2021年の一部年次は年次代表値）。NHGRIは2022年5月（$525）をもって同系列の定期更新を終了したため、2023–2030年の軌道は近年の論文・技術報告に基づく予測および試薬価格ベンチマーク（$100–$200）に向けた滑らかな補間を含み、臨床診断の解釈・人件費を含む完全原価（Schwarze et al., 2020水準）とは定義が異なる。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "DNA Sequencing Costs: Data from the NHGRI Genome Sequencing Program (GSP)",
+        "authors": "Wetterstrand, K. A.",
+        "year": 2022,
+        "venue": "National Human Genome Research Institute (NHGRI)",
+        "peerReviewed": false,
+        "doi": "",
+        "url": "https://www.genome.gov/sequencingcostsdata",
+        "methodTag": "長期生産コスト追跡データセット",
+        "keyAssumption": "NHGRI助成の大規模シーケンスセンターにおける試薬・人件費・機器償却等を含む実生産コストをヒトゲノム換算（3,000 Mb）で集計し、ムーアの法則基準線と比較。"
+      },
+      {
+        "id": "p2",
+        "title": "Big Data: Astronomical or Genomical?",
+        "authors": "Stephens, Z. D. et al.",
+        "year": 2015,
+        "venue": "PLOS Biology",
+        "peerReviewed": true,
+        "doi": "10.1371/journal.pbio.1002195",
+        "url": "https://doi.org/10.1371/journal.pbio.1002195",
+        "methodTag": "データスケーリング予測分析",
+        "keyAssumption": "シーケンスコストがムーアの法則を上回る速度で低下し、2025年までにゲノム関連データ取得・保存需要が最大40エクサバイト規模へ到達すると予測。"
+      },
+      {
+        "id": "p3",
+        "title": "The complete costs of genome sequencing: a microcosting study in cancer and rare diseases from a single center in the United Kingdom",
+        "authors": "Schwarze, K., Buchanan, J., Fermont, J. M. et al.",
+        "year": 2020,
+        "venue": "Genetics in Medicine",
+        "peerReviewed": true,
+        "doi": "10.1038/s41436-019-0618-7",
+        "url": "https://doi.org/10.1038/s41436-019-0618-7",
+        "methodTag": "臨床全工程マイクロコスティング",
+        "keyAssumption": "試薬単価だけでなくDNA抽出・ライブラリ調製・バイオインフォマティクス解析・報告人件費まで全工程を積算し、がん£6,841・希少疾患£7,050と算出。"
+      },
+      {
+        "id": "p4",
+        "title": "The $100 genome: three platforms reshaping clinical genomics",
+        "authors": "Harlé, A., Witz, A., & Merlin, J.-L.",
+        "year": 2026,
+        "venue": "Trends in Biotechnology",
+        "peerReviewed": true,
+        "doi": "10.1016/j.tibtech.2026.09.020",
+        "url": "https://doi.org/10.1016/j.tibtech.2026.09.020",
+        "methodTag": "次世代プラットフォーム技術・経済評価",
+        "keyAssumption": "複数ベンダー間の競争により30×ヒトゲノムの消耗品コストが100ドル未満に接近する一方、総所有コスト（TCO）との乖離や小バッチ臨床応用の意義を評価。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s_nhgri_actual",
+        "label": "NHGRI実測コスト（1ゲノムあたりUSD）",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 2001, "value": 95263072 },
+          { "year": 2002, "value": 61448422 },
+          { "year": 2003, "value": 40157554 },
+          { "year": 2004, "value": 18519312 },
+          { "year": 2005, "value": 13801124 },
+          { "year": 2006, "value": 10474556 },
+          { "year": 2007, "value": 7147571 },
+          { "year": 2008, "value": 342502 },
+          { "year": 2009, "value": 70333 },
+          { "year": 2010, "value": 29092 },
+          { "year": 2011, "value": 7743 },
+          { "year": 2012, "value": 6618 },
+          { "year": 2013, "value": 5096 },
+          { "year": 2014, "value": 4008 },
+          { "year": 2015, "value": 1245 },
+          { "year": 2016, "value": 1176 },
+          { "year": 2017, "value": 1015 },
+          { "year": 2018, "value": 1232 },
+          { "year": 2019, "value": 993 },
+          { "year": 2020, "value": 645 },
+          { "year": 2021, "value": 552 },
+          { "year": 2022, "value": 525 }
+        ]
+      },
+      {
+        "id": "s_moores_law",
+        "label": "ムーアの法則（2007年基準・2年ごと半減の仮定線）",
+        "paperId": "p1",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2007, "value": 7147571 },
+          { "year": 2009, "value": 3573786 },
+          { "year": 2011, "value": 1786893 },
+          { "year": 2013, "value": 893446 },
+          { "year": 2015, "value": 446723 },
+          { "year": 2017, "value": 223362 },
+          { "year": 2019, "value": 111681 },
+          { "year": 2021, "value": 55840 },
+          { "year": 2022, "value": 45600 },
+          { "year": 2025, "value": 13960 },
+          { "year": 2030, "value": 2468 }
+        ]
+      },
+      {
+        "id": "s_production_forecast",
+        "label": "生産・解析統合コスト予測（ラボ全原価ベース）",
+        "paperId": "p3",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2022, "value": 525 },
+          { "year": 2024, "value": 350, "low": 220, "high": 500 },
+          { "year": 2026, "value": 250, "low": 150, "high": 400 },
+          { "year": 2028, "value": 180, "low": 110, "high": 300 },
+          { "year": 2030, "value": 150, "low": 90, "high": 250 }
+        ]
+      },
+      {
+        "id": "s_reagent_100_forecast",
+        "label": "消耗品・試薬単価ベース（100ドルゲノム軌道）",
+        "paperId": "p4",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2022, "value": 525 },
+          { "year": 2023, "value": 200 },
+          { "year": 2025, "value": 120, "low": 100, "high": 200 },
+          { "year": 2027, "value": 100, "low": 75, "high": 150 },
+          { "year": 2030, "value": 80, "low": 50, "high": 120 }
+        ]
+      }
+    ]
+  }
+]

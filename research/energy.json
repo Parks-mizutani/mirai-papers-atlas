@@ -1,0 +1,381 @@
+[
+  {
+    "id": "solar-pv-lcoe-2050",
+    "category": "energy",
+    "categoryLabel": "エネルギー・資源",
+    "title": "太陽光発電コスト(LCOE)の学習曲線予測と「過去予測の答え合わせ」",
+    "subtitle": "経験曲線（Wrightの法則）による確率的予測と過去のIEA・IAM保守的フロア想定との乖離（2010–2050）",
+    "unit": "USD/MWh",
+    "yAxisLabel": "均等化発電原価 LCOE (USD/MWh)",
+    "logScale": false,
+    "forecastStartYear": 2024,
+    "horizonYear": 2050,
+    "headlineStat": {
+      "year": 2050,
+      "valueText": "約 $10 /MWh (95%CI: $2–$40)",
+      "deltaText": "2010年実績 $460/MWh 比で約98%低下"
+    },
+    "tags": ["複数論文比較", "信頼区間あり", "答え合わせあり"],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": true,
+    "summary": "太陽光発電の均等化発電原価（LCOE）は、2010年の世界加重平均$460/MWhから2023年には$44/MWhへと10分の1以下に急落した。Wayら（2022）は50以上の技術で検証した確率的学習曲線（Wrightの法則）を用い、急速移行シナリオでは2030年に$15–$30/MWh、2050年には$3–$15/MWh程度（95%信頼区間$2–$40/MWh）まで低下すると予測している。一方、過去のIEA World Energy Outlook（WEO）や統合評価モデル（IAM）はコスト下限（フロア）を高く固定し線形的な低下しか想定しなかったため、実績より大幅に割高な将来コストを予測し続けてきた。",
+    "divergenceNote": "実証的な経験曲線モデル（Wayら 2022）は累積導入量の倍増に伴う指数関数的なコスト低下を織り込むのに対し、2010–2014年代のIEA WEOや従来型IAM（Xiaoら 2021・Creutzigら 2017が指摘）は硬直的なボトムアップの下限値と高い資本コスト（WACC）を仮定したため、2020–2050年のLCOE水準に数倍以上の乖離が生じた。",
+    "assumptions": [
+      "Wayら（2022）の急速移行（Fast Transition）シナリオは、太陽光・風力・蓄電池・水電解が過去10年間の指数関数的導入成長率をさらに10年継続することを前提とする。",
+      "実績値のアンカーにはIRENAの事業用太陽光発電・世界加重平均LCOE（2010年$460、2015年$103、2020年$57、2022年$49、2023年$44/MWh）を採用している。",
+      "過去の保守的予測（答え合わせ）系列は、Xiaoら（2021）およびWayら（2022）が整理した2010年代前半のIEA WEO・IAMにおける高止まりフロア想定（2020–2030年に$100/MWh超を維持）を再現している。"
+    ],
+    "caveat": "2010–2023年の実績アンカー（IRENA）およびWayら（2022）の公表レンジ（2030年$15–$30/MWh、2050年$3–$15/MWh・95%CI $2–$40/MWh）は文献公表値に基づくが、中間の各年ポイントおよび過去IEA/IAMのスタイル化された比較曲線は可視化のため滑らかに補間・集約している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Empirically grounded technology forecasts and the energy transition",
+        "authors": "Way, R., Ives, M. C., Mealy, P., & Farmer, J. D.",
+        "year": 2022,
+        "venue": "Joule",
+        "peerReviewed": true,
+        "doi": "10.1016/j.joule.2022.08.009",
+        "url": "https://doi.org/10.1016/j.joule.2022.08.009",
+        "methodTag": "確率的学習曲線",
+        "keyAssumption": "過去50技術超でバックテストした確率的Wrightの法則を適用し、急速な再エネ拡大が継続した場合の2050年までのコスト分布を算出。"
+      },
+      {
+        "id": "p2",
+        "title": "Plummeting costs of renewables – Are energy scenarios lagging?",
+        "authors": "Xiao, M., Junne, T., Haas, J., & Klein, M.",
+        "year": 2021,
+        "venue": "Energy Strategy Reviews",
+        "peerReviewed": true,
+        "doi": "10.1016/j.esr.2021.100636",
+        "url": "https://doi.org/10.1016/j.esr.2021.100636",
+        "methodTag": "シナリオ横断レビュー",
+        "keyAssumption": "世界・地域のエネルギーシナリオ（IEA WEO等）のCAPEX/LCOE前提を実際の市場・入札実績と比較し、技術経済パラメータの陳腐化を検証。"
+      },
+      {
+        "id": "p3",
+        "title": "The underestimated potential of solar energy to mitigate climate change",
+        "authors": "Creutzig, F., Ágoston, P., Goldschmidt, J. C., Luderer, G., Nemet, G. F., & Pietzcker, R. C.",
+        "year": 2017,
+        "venue": "Nature Energy",
+        "peerReviewed": true,
+        "doi": "10.1038/nenergy.2017.140",
+        "url": "https://doi.org/10.1038/nenergy.2017.140",
+        "methodTag": "IAM批判的評価",
+        "keyAssumption": "IPCC AR5等の統合評価モデルがBECCSや原子力を偏重し太陽光の学習効果と資金調達改善を過小評価していた構造を分析。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "実績値（IRENA 世界加重平均 LCOE）",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 2010, "value": 460 },
+          { "year": 2015, "value": 103 },
+          { "year": 2020, "value": 57 },
+          { "year": 2022, "value": 49 },
+          { "year": 2023, "value": 44 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "Wayら (2022) 急速移行・確率的学習曲線（中央値・95%CI）",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": false,
+        "points": [
+          { "year": 2023, "value": 44, "low": 38, "high": 52 },
+          { "year": 2025, "value": 34, "low": 24, "high": 46 },
+          { "year": 2030, "value": 21, "low": 15, "high": 30 },
+          { "year": 2035, "value": 16, "low": 9, "high": 28 },
+          { "year": 2040, "value": 13, "low": 6, "high": 30 },
+          { "year": 2045, "value": 11, "low": 4, "high": 34 },
+          { "year": 2050, "value": 10, "low": 2, "high": 40 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "【答え合わせ】2010年代初期 IEA WEO / 保守的IAM想定",
+        "paperId": "p2",
+        "kind": "pessimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2010, "value": 460 },
+          { "year": 2015, "value": 240 },
+          { "year": 2020, "value": 165 },
+          { "year": 2025, "value": 135 },
+          { "year": 2030, "value": 115 },
+          { "year": 2040, "value": 95 },
+          { "year": 2050, "value": 85 }
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "修正後IAM・漸進シナリオ（Creutzig 2017 / Xiao 2021）",
+        "paperId": "p3",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2020, "value": 57, "low": 48, "high": 72 },
+          { "year": 2025, "value": 42, "low": 33, "high": 56 },
+          { "year": 2030, "value": 32, "low": 24, "high": 45 },
+          { "year": 2040, "value": 24, "low": 16, "high": 38 },
+          { "year": 2050, "value": 19, "low": 12, "high": 32 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ev-battery-pack-cost-2050",
+    "category": "energy",
+    "categoryLabel": "エネルギー・資源",
+    "title": "リチウムイオン電池パック価格の長期推移予測",
+    "subtitle": "学習曲線アプローチとボトムアップ工学的原価積算モデルによる2050年価格見通し（2010–2050）",
+    "unit": "USD/kWh",
+    "yAxisLabel": "電池パック価格 (USD/kWh)",
+    "logScale": false,
+    "forecastStartYear": 2024,
+    "horizonYear": 2050,
+    "headlineStat": {
+      "year": 2050,
+      "valueText": "$71 /kWh (次世代系 <$70)",
+      "deltaText": "2010年比で約94%低下（学習曲線予測ではさらに下振れ）"
+    },
+    "tags": ["複数論文比較", "信頼区間あり"],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "リチウムイオン電池パックの体積加重平均価格は、2010年の約$1,150/kWhから2020年に$137/kWhへと急落し、2022年の原材料高騰による一時的反発（$151/kWh）を経て2023年には$139/kWhへ再び低下した。Maulerら（2021）は53本の予測論文（360データ点）を統合し、全手法の集約トレンドとして2030年に約$132/kWh、2040年に約$92/kWh、2050年に約$71/kWh（次世代リチウム金属系は$70/kWh未満）と整理している。一方、Ziegler & Trancik（2021）やWayら（2022）が示した20–28%の急峻な学習率を急速電動化に外挿すると、2030年代以降さらに低い水準へ到達する可能性が示される。",
+    "divergenceNote": "学習曲線（トップダウン）型モデルは累積生産量の倍増ごとに20–28%のコスト低下が継続するとみるため楽観的な低価格（2050年に$30–$50/kWh台）になりやすいのに対し、ボトムアップ工学的積算モデルや専門家聴取を含むMaulerら（2021）のメタ分析は原材料コスト下限や工場規模制約を織り込むため2050年で約$70/kWh前後に収斂する。",
+    "assumptions": [
+      "実績値はBloombergNEF（BNEF）の年次調査による実質ベースの世界平均電池パック価格（2010年$1,100–$1,220、2012年$726、2014年$592、2016年$295、2018年$181、2020年$137、2021年$132、2022年$151、2023年$139/kWh）に基づく。",
+      "Ziegler & Trancik（2021）は容量単価ベースで年率13%・学習率20%（エネルギー密度改善を含めたサービス単位では年率17%・学習率27%）、Wayら（2022）は電池学習率約28%を実証値として報告している。",
+      "Maulerら（2021）は既存リチウムイオン改良系で$90/kWh未満、リチウム金属・全固体・Li-S系等で$70/kWh未満のコストポテンシャルを想定している。"
+    ],
+    "caveat": "BNEF実績値およびMaulerら（2021）の集約マイルストーン（2030年$132、2040年$92、2050年$71/kWh、先端系<$90〜<$70/kWh）は公表報告値だが、Ziegler & Trancik（2021）とWayら（2022）は主に歴史的学習率を提示しているため、学習曲線外挿系列は2023年実績$139/kWhを起点とした代表的シナリオ補間値として表示している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Battery cost forecasting: a review of methods and results with an outlook to 2050",
+        "authors": "Mauler, L., Duffner, F., Zeier, W. G., & Leker, J.",
+        "year": 2021,
+        "venue": "Energy & Environmental Science",
+        "peerReviewed": true,
+        "doi": "10.1039/D1EE01530C",
+        "url": "https://doi.org/10.1039/D1EE01530C",
+        "methodTag": "53論文メタ分析",
+        "keyAssumption": "技術学習・ボトムアップ・専門家聴取・文献調査の4手法を網羅し、2050年までのパック価格統合軌道（約$70–$71/kWh）を算出。"
+      },
+      {
+        "id": "p2",
+        "title": "Re-examining rates of lithium-ion battery technology improvement and cost decline",
+        "authors": "Ziegler, M. S., & Trancik, J. E.",
+        "year": 2021,
+        "venue": "Energy & Environmental Science",
+        "peerReviewed": true,
+        "doi": "10.1039/D0EE02681F",
+        "url": "https://doi.org/10.1039/D0EE02681F",
+        "methodTag": "経験曲線・性能補正",
+        "keyAssumption": "1991–2016年のデータ統合により容量単価学習率20%、エネルギー密度向上を加味したサービス単位学習率27%を実証。"
+      },
+      {
+        "id": "p3",
+        "title": "Empirically grounded technology forecasts and the energy transition",
+        "authors": "Way, R., Ives, M. C., Mealy, P., & Farmer, J. D.",
+        "year": 2022,
+        "venue": "Joule",
+        "peerReviewed": true,
+        "doi": "10.1016/j.joule.2022.08.009",
+        "url": "https://doi.org/10.1016/j.joule.2022.08.009",
+        "methodTag": "確率的学習曲線",
+        "keyAssumption": "過去の電池学習率（約28%）と急速なEV・系統用蓄電池の導入拡大に基づき、伝統的IAMより急速なコスト低下を予測。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "実績値（BNEF リチウムイオン電池パック平均価格）",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 2010, "value": 1150 },
+          { "year": 2012, "value": 726 },
+          { "year": 2014, "value": 592 },
+          { "year": 2016, "value": 295 },
+          { "year": 2018, "value": 181 },
+          { "year": 2020, "value": 137 },
+          { "year": 2021, "value": 132 },
+          { "year": 2022, "value": 151 },
+          { "year": 2023, "value": 139 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "Maulerら (2021) 全手法集約トレンド（中央値・論文幅）",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": false,
+        "points": [
+          { "year": 2023, "value": 139, "low": 125, "high": 155 },
+          { "year": 2025, "value": 135, "low": 100, "high": 150 },
+          { "year": 2030, "value": 132, "low": 70, "high": 145 },
+          { "year": 2040, "value": 92, "low": 60, "high": 115 },
+          { "year": 2050, "value": 71, "low": 50, "high": 90 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "Wayら (2022) / Ziegler & Trancik (2021) 学習曲線外挿",
+        "paperId": "p3",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2023, "value": 139, "low": 120, "high": 155 },
+          { "year": 2025, "value": 108, "low": 88, "high": 132 },
+          { "year": 2030, "value": 72, "low": 52, "high": 98 },
+          { "year": 2040, "value": 44, "low": 28, "high": 70 },
+          { "year": 2050, "value": 32, "low": 18, "high": 58 }
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "Maulerら (2021) 次世代系（リチウム金属・全固体ポテンシャル）",
+        "paperId": "p1",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2030, "value": 90, "low": 70, "high": 110 },
+          { "year": 2040, "value": 75, "low": 58, "high": 95 },
+          { "year": 2050, "value": 65, "low": 48, "high": 70 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "green-hydrogen-cost-2050",
+    "category": "energy",
+    "categoryLabel": "エネルギー・資源",
+    "title": "グリーン水素（水電解）製造コストの将来予測",
+    "subtitle": "学習曲線による急速な低価格化と供給スケーリング制約・グレー水素均衡との比較（2019–2050）",
+    "unit": "USD/kg",
+    "yAxisLabel": "均等化水素製造原価 LCOH (USD/kg)",
+    "logScale": false,
+    "forecastStartYear": 2024,
+    "horizonYear": 2050,
+    "headlineStat": {
+      "year": 2050,
+      "valueText": "$0.85–$1.50 /kg",
+      "deltaText": "2020年頃 ($3–$6/kg) 比で70–80%低下しグレー水素均衡圏へ"
+    },
+    "tags": ["複数論文比較", "信頼区間あり"],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "再生可能エネルギー電力と水電解装置で製造するグリーン水素のコスト（LCOH）は、2020年時点で約$3.0–$6.0/kgと天然ガス由来のグレー水素（$1.0–$2.0/kg）の2〜3倍であった。Glenk & Reichelstein（2019）は風力ハイブリッド型水電解によりドイツ（€3.23/kg）・テキサス（$3.53/kg）でニッチ用途の採算性を実証し、10年程度で€2.50/kg前後まで低下すると試算した。Wayら（2022）はPEM水電解装置の学習率（約10–21%）と急速な太陽・風力コスト低下の相乗効果により急速なコストパリティ到達を示唆する一方、Odenwellerら（2022）は設備スケーリングの物理的制約から2030–2035年までの供給不足と投資ボトルネックを警告している。",
+    "divergenceNote": "Wayら（2022）の急速移行モデルは指数関数的な電解槽導入によるCAPEX急減と安価な再エネ電力を前提に2030年代でのコストパリティを予測する。これに対しOdenwellerら（2022）は過去の太陽光・風力の最大拡散速度を当てはめても2035年まで世界の最終エネルギーに占める割合が1%未満（確率75%以上）にとどまる希少性を指摘しており、供給制約下ではコスト低下が2040年代へ後ろ倒しになるリスクを示す。",
+    "assumptions": [
+      "Wayら（2022）はPEM水電解装置と太陽光・風力（50:50構成）の組み合わせにおける確率的Wrightの法則を適用している。",
+      "Glenk & Reichelstein（2019）の2019年基準値（テキサス$3.53/kg、ドイツ€3.23/kg）および約10年後の見通し（€2.50/kg）を参照し、標準的なグレー水素コスト均衡帯（$1.0–$2.0/kg）と比較している。",
+      "グリーン水素の将来コストには電力価格（LCOE）と電解槽設備費（CAPEX $/kW）の双方が大きく寄与するため、好立地（優良日射・風況地域）と世界平均で幅広い不確実性が生じる。"
+    ],
+    "caveat": "Glenk & Reichelstein（2019）の公表値（$3.53/kg・€3.23/kg→€2.50/kg）およびIRENA（2020）の基準レンジ（2020年$3–$6/kg、2030年$1.5–$2.0/kg、2050年最適地<$1.0/kg）をアンカーとしている。Wayら（2022）は主に電解槽CAPEX($/kW)とP2X燃料($/MWh)、Odenwellerら（2022）は供給シェア(%)を報告しているため、それぞれのモデルが示唆するLCOH($/kg)軌道を整合的に補間換算している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Empirically grounded technology forecasts and the energy transition",
+        "authors": "Way, R., Ives, M. C., Mealy, P., & Farmer, J. D.",
+        "year": 2022,
+        "venue": "Joule",
+        "peerReviewed": true,
+        "doi": "10.1016/j.joule.2022.08.009",
+        "url": "https://doi.org/10.1016/j.joule.2022.08.009",
+        "methodTag": "確率的学習曲線",
+        "keyAssumption": "PEM水電解の経験曲線（学習率10–21%）と安価な再エネ（太陽光・風力50:50）の急速拡大により2030–2050年に大幅な低廉化を達成。"
+      },
+      {
+        "id": "p2",
+        "title": "Economics of converting renewable power to hydrogen",
+        "authors": "Glenk, G., & Reichelstein, S.",
+        "year": 2019,
+        "venue": "Nature Energy",
+        "peerReviewed": true,
+        "doi": "10.1038/s41560-019-0326-1",
+        "url": "https://doi.org/10.1038/s41560-019-0326-1",
+        "methodTag": "投資採算LCOHモデル",
+        "keyAssumption": "ドイツとテキサスの風力・電解ハイブリッド設備の損益分岐価格を算出し、約10年後に€2.50/kg前後で大規模産業用途の競争力を獲得すると試算。"
+      },
+      {
+        "id": "p3",
+        "title": "Probabilistic feasibility space of scaling up green hydrogen supply",
+        "authors": "Odenweller, A., Ueckerdt, F., Nemet, G. F., Jensterle, M., & Luderer, G.",
+        "year": 2022,
+        "venue": "Nature Energy",
+        "peerReviewed": true,
+        "doi": "10.1038/s41560-022-01097-4",
+        "url": "https://doi.org/10.1038/s41560-022-01097-4",
+        "methodTag": "確率的技術普及モデル",
+        "keyAssumption": "過去の太陽光・風力拡大速度を上限とした確率的普及モデルにより、2035年までの供給希少性とインフラボトルネックのリスクを定量化。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "実績・初期基準値（2019–2023年 産業用グリーン水素 LCOH）",
+        "paperId": "p2",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 2019, "value": 4.5 },
+          { "year": 2020, "value": 4.5 },
+          { "year": 2022, "value": 4.2 },
+          { "year": 2023, "value": 4.0 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "Wayら (2022) 急速移行・PEM学習曲線シナリオ",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": false,
+        "points": [
+          { "year": 2023, "value": 4.0, "low": 3.2, "high": 5.0 },
+          { "year": 2025, "value": 3.1, "low": 2.4, "high": 4.0 },
+          { "year": 2030, "value": 1.8, "low": 1.3, "high": 2.5 },
+          { "year": 2040, "value": 1.1, "low": 0.75, "high": 1.6 },
+          { "year": 2050, "value": 0.85, "low": 0.55, "high": 1.35 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "Glenk & Reichelstein (2019) ハイブリッド電源モデル",
+        "paperId": "p2",
+        "kind": "baseline",
+        "dashed": false,
+        "points": [
+          { "year": 2020, "value": 3.53, "low": 3.1, "high": 4.2 },
+          { "year": 2025, "value": 2.95, "low": 2.4, "high": 3.6 },
+          { "year": 2030, "value": 2.5, "low": 2.0, "high": 3.0 },
+          { "year": 2040, "value": 1.85, "low": 1.4, "high": 2.4 },
+          { "year": 2050, "value": 1.5, "low": 1.1, "high": 2.0 }
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "Odenwellerら (2022) 供給スケーリング制約・慎重シナリオ",
+        "paperId": "p3",
+        "kind": "pessimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2023, "value": 4.0, "low": 3.3, "high": 5.2 },
+          { "year": 2030, "value": 3.2, "low": 2.5, "high": 4.2 },
+          { "year": 2040, "value": 2.3, "low": 1.7, "high": 3.2 },
+          { "year": 2050, "value": 1.8, "low": 1.3, "high": 2.6 }
+        ]
+      }
+    ]
+  }
+]

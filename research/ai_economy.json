@@ -1,0 +1,365 @@
+[
+  {
+    "id": "ai-training-compute-2030",
+    "category": "ai_economy",
+    "categoryLabel": "AI・経済・宇宙",
+    "title": "フロンティアAIモデルの学習計算量推移と2030年予測",
+    "subtitle": "年約4倍（+0.6桁/年）の歴史的スケーリングは2030年の電力・半導体制約下でも持続するか",
+    "unit": "log10(FLOP)",
+    "yAxisLabel": "学習計算量 (log10 FLOP)",
+    "logScale": false,
+    "forecastStartYear": 2025,
+    "horizonYear": 2030,
+    "headlineStat": {
+      "year": 2030,
+      "valueText": "29.3 (2×10²⁹ FLOP)",
+      "deltaText": "GPT-4比 約10,000倍"
+    },
+    "tags": [
+      "複数論文比較",
+      "信頼区間あり",
+      "計算スケーリング"
+    ],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "Sevilla et al. (2022) は機械学習の歴史を3時代に分類し、2015年末以降の「大規模時代」で学習計算量が約6か月ごとに倍増（年約4倍）してきたことを示した。続くEpoch AIの2024年研究では、電力供給・半導体製造能力・データ在庫・通信遅延の4大ボトルネックを定量評価し、2030年までに単一学習ランで2×10²⁹ FLOP（log10で29.3）の実行が技術的・経済的に実現可能と結論付けている。",
+    "divergenceNote": "Sevilla et al. (2022) の歴史トレンド単純外挿では2030年に約10²⁹·⁵ FLOPに達する一方、Sevilla et al. (2024) はギガワット級データセンターの電力確保が最初の実質的制約になると指摘。単一拠点の電力上限（1〜5GW）で頭打ちになる慎重シナリオ（~10²⁸·⁷ FLOP）と、地理的分散学習や大規模投資が続く上限シナリオ（~10³⁰ FLOP）で1桁以上の幅が生じる。",
+    "assumptions": [
+      "歴史的トレンド（Sevilla et al., 2022）は2016〜2024年の大規模フロンティアモデル実績に基づく対数線形外挿",
+      "Epoch AI (2024) ベースラインは2030年時点の複数GW級電力網・先端半導体パッケージング供給能力・数千億ドル規模の資本投資を前提",
+      "電力・供給網制約シナリオは単一サイト電力上限やサプライチェーン遅延により年率成長が鈍化するケースを想定"
+    ],
+    "caveat": "値は10を底とする対数（23.5 = 3.14×10²³ FLOP、25.32 = 2.1×10²⁵ FLOP、29.3 = 2×10²⁹ FLOP）。2018〜2024年の実績点はEpoch AI公開データセットの代表モデル（GPT-3、PaLM、GPT-4等）を基準とし、2025〜2029年の中間年は論文報告の2030年到達水準（2×10²⁹ FLOP、不確実性レンジ10²⁹〜10³⁰ FLOP）へ向けて滑らかに補間している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Compute Trends Across Three Eras of Machine Learning",
+        "authors": "Jaime Sevilla, Lennart Heim, Anson Ho, Tamay Besiroglu, Marius Hobbhahn, Pablo Villalobos",
+        "year": 2022,
+        "venue": "2022 International Joint Conference on Neural Networks (IJCNN)",
+        "peerReviewed": true,
+        "doi": "10.1109/IJCNN55064.2022.9891914",
+        "url": "https://arxiv.org/abs/2202.05924",
+        "methodTag": "歴史的計量分析（123モデル）",
+        "keyAssumption": "Pre-DL（倍増20か月）、DL時代（倍増6か月）、大規模時代（2015年末以降に10〜100倍ジャンプし約6か月倍増を継続）の3時代区分でトレンドを抽出。"
+      },
+      {
+        "id": "p2",
+        "title": "Can AI Scaling Continue Through 2030?",
+        "authors": "Jaime Sevilla, Tamay Besiroglu, Ben Cottier, Jiahai You, Edu Roldán, Pablo Villalobos, Ege Erdil",
+        "year": 2024,
+        "venue": "Epoch AI Research Report",
+        "peerReviewed": false,
+        "doi": "",
+        "url": "https://epoch.ai/blog/can-ai-scaling-continue-through-2030",
+        "methodTag": "物理・経済ボトルネック分析",
+        "keyAssumption": "電力（1〜5GW単一拠点〜45GW分散）、先端半導体製造・HBM供給、データ制約、通信遅延の4制約を個別に定量評価し、2030年の2×10²⁹ FLOP到達可否を検証。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "歴史実績（Epoch AI フロンティアモデル）",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 2018, "value": 21.2 },
+          { "year": 2019, "value": 22.2 },
+          { "year": 2020, "value": 23.5 },
+          { "year": 2021, "value": 24.1 },
+          { "year": 2022, "value": 24.5 },
+          { "year": 2023, "value": 25.32 },
+          { "year": 2024, "value": 25.9 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "Epoch AI (2024) 実現可能ベースライン（4制約考慮）",
+        "paperId": "p2",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 25.9, "low": 25.9, "high": 25.9 },
+          { "year": 2025, "value": 26.5, "low": 26.35, "high": 26.65 },
+          { "year": 2026, "value": 27.1, "low": 26.85, "high": 27.35 },
+          { "year": 2027, "value": 27.7, "low": 27.35, "high": 28.05 },
+          { "year": 2028, "value": 28.25, "low": 27.85, "high": 28.7 },
+          { "year": 2029, "value": 28.8, "low": 28.35, "high": 29.35 },
+          { "year": 2030, "value": 29.3, "low": 28.8, "high": 30.0 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "制約なし外挿トレンド（Sevilla et al., 2022 年4倍継続）",
+        "paperId": "p1",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 25.9 },
+          { "year": 2025, "value": 26.5 },
+          { "year": 2026, "value": 27.1 },
+          { "year": 2027, "value": 27.7 },
+          { "year": 2028, "value": 28.3 },
+          { "year": 2029, "value": 28.9 },
+          { "year": 2030, "value": 29.5 }
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "電力・供給網厳格制約シナリオ",
+        "paperId": "p2",
+        "kind": "pessimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 25.9 },
+          { "year": 2025, "value": 26.4 },
+          { "year": 2026, "value": 26.9 },
+          { "year": 2027, "value": 27.4 },
+          { "year": 2028, "value": 27.85 },
+          { "year": 2029, "value": 28.3 },
+          { "year": 2030, "value": 28.7 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-public-text-data-stock-2032",
+    "category": "ai_economy",
+    "categoryLabel": "AI・経済・宇宙",
+    "title": "AI学習用公開テキストデータ在庫 vs 消費量（データ枯渇時期予測）",
+    "subtitle": "人間由来の高品質公開テキスト在庫（中央値300兆トークン）は2026〜2032年に消費量と交差",
+    "unit": "log10(トークン)",
+    "yAxisLabel": "トークン数 (log10 トークン)",
+    "logScale": false,
+    "forecastStartYear": 2025,
+    "horizonYear": 2032,
+    "headlineStat": {
+      "year": 2028,
+      "valueText": "2028年 (14.48 = 300兆トークン)",
+      "deltaText": "90%信頼区間: 2026〜2032年"
+    },
+    "tags": [
+      "信頼区間あり",
+      "データ枯渇点",
+      "スケーリング則"
+    ],
+    "hasMultiPaperComparison": false,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "Villalobos et al. (2024, ICML) はインターネット上の公開テキスト在庫とLLM学習データセットの拡大速度（年約2.4倍 / +0.38桁/年）を比較した。品質フィルタリングとマルチエポック反復学習を考慮した有効人間テキスト在庫の中央値は約300兆トークン（90%信頼区間: 100兆〜1,000兆トークン）と推計され、計算最適スケーリングの下で2026〜2032年（中央値2028年）に消費量が在庫へ到達すると予測している。",
+    "divergenceNote": "2022年プレプリント初版では2026年以前の枯渇が見込まれていたが、2024年ICML改訂版ではマルチエポック学習への耐性やWebフィルタリング改善を織り込み、中央値を2028年へ後倒しした。ただし推論コスト削減のため小規模モデルを大量トークンで過学習（オーバートレーニング）させる開発競争が続けば、2026年前後に早期到達するリスクがある。",
+    "assumptions": [
+      "有効公開テキスト在庫は品質選別と反復学習（最大数エポック）の実効倍率を含み中央値約300兆トークン（10¹⁴〜10¹⁵の範囲）と推計",
+      "標準需要予測は2010〜2024年のLLMデータセット拡大トレンド（年約2.4倍）および計算最適スケーリング則に基づく",
+      "データ到達後は合成データ生成・マルチモーダル学習・データ効率改善への移行が進むと論文内で議論されている"
+    ],
+    "caveat": "値は10を底とする対数トークン数（11.48 = 3,000億、13.18 = 15兆、14.00 = 100兆、14.48 = 300兆、15.00 = 1,000兆）。2020〜2024年の消費実績は代表モデル（GPT-3、Chinchilla、Llama 3等）の公表値に基づき、2025年以降は論文の年約2.4倍拡大率と枯渇到達ウィンドウ（2026〜2032年、中央値2028年）に整合するよう補間している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Position: Will we run out of data? Limits of LLM scaling based on human-generated data",
+        "authors": "Pablo Villalobos, Anson Ho, Jaime Sevilla, Tamay Besiroglu, Lennart Heim, Marius Hobbhahn",
+        "year": 2024,
+        "venue": "Proceedings of the 41st International Conference on Machine Learning (ICML 2024, PMLR 235)",
+        "peerReviewed": true,
+        "doi": "10.48550/arXiv.2211.04325",
+        "url": "https://proceedings.mlr.press/v235/villalobos24a.html",
+        "methodTag": "データ在庫推計・需要外挿",
+        "keyAssumption": "公開Web・書籍・論文等の人間由来テキストに品質フィルタと複数エポック学習効率を適用し、年+0.38桁（約2.4倍）で増大する学習データ需要との交差時期を確率分布で推計。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "人間由来の有効公開テキスト在庫（中央値・90%信頼区間）",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": false,
+        "points": [
+          { "year": 2020, "value": 14.4, "low": 13.92, "high": 14.92 },
+          { "year": 2022, "value": 14.44, "low": 13.96, "high": 14.96 },
+          { "year": 2024, "value": 14.48, "low": 14.0, "high": 15.0 },
+          { "year": 2026, "value": 14.5, "low": 14.02, "high": 15.02 },
+          { "year": 2028, "value": 14.52, "low": 14.04, "high": 15.04 },
+          { "year": 2030, "value": 14.54, "low": 14.06, "high": 15.06 },
+          { "year": 2032, "value": 14.56, "low": 14.08, "high": 15.08 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "フロンティアLLM学習データ量（実績: GPT-3〜Llama 3）",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 2020, "value": 11.48 },
+          { "year": 2022, "value": 12.15 },
+          { "year": 2024, "value": 13.18 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "計算最適スケーリング時データ需要予測（中央値2028年交差）",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 13.18, "low": 13.18, "high": 13.18 },
+          { "year": 2026, "value": 13.94, "low": 13.65, "high": 14.25 },
+          { "year": 2028, "value": 14.52, "low": 14.05, "high": 14.95 },
+          { "year": 2030, "value": 15.1, "low": 14.55, "high": 15.6 },
+          { "year": 2032, "value": 15.68, "low": 15.02, "high": 16.2 }
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "過学習（オーバートレーニング）継続シナリオ",
+        "paperId": "p1",
+        "kind": "pessimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 13.18 },
+          { "year": 2026, "value": 14.42 },
+          { "year": 2028, "value": 15.1 },
+          { "year": 2030, "value": 15.65 },
+          { "year": 2032, "value": 16.15 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-macro-gdp-impact-2034",
+    "category": "ai_economy",
+    "categoryLabel": "AI・経済・宇宙",
+    "title": "生成AIによる10年間の米国GDP累計押し上げ効果：経済学論文間の予測ギャップ",
+    "subtitle": "2024〜2034年の累計GDP押し上げ幅は、慎重派(+1.1%)から強気派(+7%〜+10.5%)まで約7〜10倍乖離",
+    "unit": "%増 (累計GDP押し上げ)",
+    "yAxisLabel": "累計GDP押し上げ効果 (%)",
+    "logScale": false,
+    "forecastStartYear": 2024,
+    "horizonYear": 2034,
+    "headlineStat": {
+      "year": 2034,
+      "valueText": "+1.1% vs +7.0〜+10.5%",
+      "deltaText": "論文間で約7〜10倍の予測差"
+    },
+    "tags": [
+      "複数論文比較",
+      "予測ギャップ大",
+      "マクロ経済"
+    ],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "生成AIが向こう10年間のマクロ経済成長をどれだけ押し上げるかについて、経済学研究間で約7〜10倍もの劇的な見解の対立が存在する。MITのDaron Acemoglu (2025) はタスクベースモデルとHultenの定理に基づき、10年間の米国GDP累計押し上げを約1.1%（TFP上昇0.53〜0.71%）と極めて慎重に推計。一方、Philippe Aghion & Simon Bunel (2024) は汎用技術（GPT）の歴史的類推から年0.8〜1.3%ポイント（10年累計約8〜13%）、Goldman SachsのBriggs & Kodnani (2023) は広範な普及を前提に10年で約7%のGDP押し上げを試算している。",
+    "divergenceNote": "予測が約10倍乖離する最大の理由は「10年以内に採算の合う形で自動化可能なタスク割合」と「タスク当たりのコスト削減率」の前提差にある。Acemogluは実際に経済的採算の合う自動化タスクを全労働タスクの約4.6〜5%程度と厳しく見積もり「学習が難しい文脈依存タスク」の摩擦を考慮する。対照的にAghion & BunelやGoldman Sachsは、AI曝露タスクの約半数が利益ある形で自動化され、過去の電力・IT革命に匹敵する波及効果や労働再配分が起きると想定している。",
+    "assumptions": [
+      "Acemoglu (2025): 全労働タスクのうちAI曝露は約20%、10年以内に採算よく自動化可能なタスクは約4.6〜5%と仮定し、資本蓄積を含めてGDP +0.93〜1.16%（投資ブーム上限+1.56%）を算出",
+      "Aghion & Bunel (2024): 過去の電力・IT革命に基づく歴史的類推から年+0.8〜1.3%ポイントの成長押し上げ（10年累計8.0〜13.0%、中央値10.5%）を試算（独自タスクモデル版はTFP年+0.68%ポイント）",
+      "Briggs & Kodnani (2023): 先進国雇用の約3分の2がAIに一部曝露し業務の約25%が代替可能と仮定、広範普及後10年間で年間世界GDP +7%（米国労働生産性 年+1.5%ポイント）を試算"
+    ],
+    "caveat": "各研究が報告する10年後の累計押し上げ水準（Acemoglu: 米国GDP +1.1%前後［レンジ0.9〜1.56%］、Aghion & Bunel: 年+0.8〜1.3%ポイントの10年累計相当+8.0〜+13.0%、Goldman Sachs: 広範普及後10年で世界GDP +7.0%・米国生産性年+1.5%ポイント）を2024年を起点0%とする10年パス（2024〜2034年）として比較描画している。2025〜2033年の中間年は導入普及のS字カーブを想定した補間値。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "The Simple Macroeconomics of AI",
+        "authors": "Daron Acemoglu",
+        "year": 2025,
+        "venue": "Economic Policy, Vol. 40, Issue 121 (NBER WP 32487, 2024)",
+        "peerReviewed": true,
+        "doi": "10.1093/epolic/eiae042",
+        "url": "https://academic.oup.com/economicpolicy/article/40/121/13/7726580",
+        "methodTag": "タスクベース・マクロ経済モデル",
+        "keyAssumption": "Hultenの定理に基づき、10年以内に採算合う自動化タスクを全タスクの約5%弱、コスト削減率を約27%前後と推計し、GDP累計押上げ約1.1%（TFP ≤0.66%）と算出。"
+      },
+      {
+        "id": "p2",
+        "title": "AI and Growth: Where Do We Stand?",
+        "authors": "Philippe Aghion, Simon Bunel",
+        "year": 2024,
+        "venue": "Federal Reserve Bank of San Francisco (FRBSF) Policy Note",
+        "peerReviewed": false,
+        "doi": "",
+        "url": "https://www.frbsf.org/wp-content/uploads/AI-and-Growth-Aghion-Bunel.pdf",
+        "methodTag": "汎用技術（GPT）歴史比較＋タスクモデル",
+        "keyAssumption": "電力・IT革命との歴史的類推から年0.8〜1.3%ポイントの生産性押上げを推計。タスクモデル再計算でも露出60%×採算50%×削減40%で年0.68%ポイントのTFP上昇を算出。"
+      },
+      {
+        "id": "p3",
+        "title": "The Potentially Large Effects of Artificial Intelligence on Economic Growth",
+        "authors": "Joseph Briggs, Devesh Kodnani, Jan Hatzius, Giovanni Pierdomenico",
+        "year": 2023,
+        "venue": "Goldman Sachs Global Economics Analyst",
+        "peerReviewed": false,
+        "doi": "",
+        "url": "https://www.gspublishing.com/content/research/en/reports/2023/03/27/d64e052b-0f6e-45d7-967b-d7be35fabd16.html",
+        "methodTag": "職業別タスク自動化・マクロ推計",
+        "keyAssumption": "米欧職業の約3分の2がAIに曝露し現行業務の最大25%が代替可能と推計。代替労働の他部門再配分と普及拡大により10年間でGDP +7%（米国生産性年+1.5%pt）を予測。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "Acemoglu (2025) 慎重推計（米国GDP・難学習タスク〜投資上限帯）",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 0.0, "low": 0.0, "high": 0.0 },
+          { "year": 2025, "value": 0.06, "low": 0.04, "high": 0.09 },
+          { "year": 2026, "value": 0.14, "low": 0.1, "high": 0.21 },
+          { "year": 2027, "value": 0.25, "low": 0.19, "high": 0.36 },
+          { "year": 2028, "value": 0.38, "low": 0.3, "high": 0.54 },
+          { "year": 2029, "value": 0.52, "low": 0.42, "high": 0.74 },
+          { "year": 2030, "value": 0.66, "low": 0.54, "high": 0.94 },
+          { "year": 2031, "value": 0.8, "low": 0.65, "high": 1.13 },
+          { "year": 2032, "value": 0.92, "low": 0.75, "high": 1.3 },
+          { "year": 2033, "value": 1.02, "low": 0.83, "high": 1.44 },
+          { "year": 2034, "value": 1.1, "low": 0.9, "high": 1.56 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "Aghion & Bunel (2024) 汎用技術類推（年0.8〜1.3%ptの10年累計）",
+        "paperId": "p2",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 0.0, "low": 0.0, "high": 0.0 },
+          { "year": 2025, "value": 0.5, "low": 0.35, "high": 0.65 },
+          { "year": 2026, "value": 1.3, "low": 0.95, "high": 1.65 },
+          { "year": 2027, "value": 2.35, "low": 1.75, "high": 2.95 },
+          { "year": 2028, "value": 3.6, "low": 2.7, "high": 4.5 },
+          { "year": 2029, "value": 5.0, "low": 3.8, "high": 6.2 },
+          { "year": 2030, "value": 6.4, "low": 4.85, "high": 7.95 },
+          { "year": 2031, "value": 7.7, "low": 5.85, "high": 9.55 },
+          { "year": 2032, "value": 8.85, "low": 6.75, "high": 10.95 },
+          { "year": 2033, "value": 9.8, "low": 7.45, "high": 12.15 },
+          { "year": 2034, "value": 10.5, "low": 8.0, "high": 13.0 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "Briggs & Kodnani (2023) Goldman Sachs推計（10年累計+7.0%）",
+        "paperId": "p3",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 0.0 },
+          { "year": 2025, "value": 0.4 },
+          { "year": 2026, "value": 1.05 },
+          { "year": 2027, "value": 1.95 },
+          { "year": 2028, "value": 3.05 },
+          { "year": 2029, "value": 4.2 },
+          { "year": 2030, "value": 5.25 },
+          { "year": 2031, "value": 6.05 },
+          { "year": 2032, "value": 6.55 },
+          { "year": 2033, "value": 6.85 },
+          { "year": 2034, "value": 7.0 }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif JP", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-display: "Newsreader", "Noto Serif JP", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --paper-canvas: #F6F4EE;
+  --paper-surface: #FFFFFF;
+  --paper-inset: #FAF8F3;
+  --paper-hairline: #E4DFD3;
+  --paper-hairline-strong: #D2CBB9;
+  --ink-primary: #12161D;
+  --ink-secondary: #4B5563;
+  --ink-muted: #78716C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--paper-canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  .font-masthead {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+
+  .font-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Archival editorial grid background for masthead */
+.paper-grid-bg {
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(29, 78, 216, 0.045), transparent 44%),
+    radial-gradient(circle at 14% 78%, rgba(180, 83, 9, 0.04), transparent 42%),
+    linear-gradient(to right, rgba(18, 22, 29, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 22, 29, 0.028) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Print-editorial double hairline rule */
+.editorial-rule-double {
+  border-top: 2px solid #12161D;
+  border-bottom: 1px solid #C9C1B0;
+  height: 5px;
+}
+
+.editorial-rule-double-thin {
+  border-top: 1px solid #12161D;
+  border-bottom: 1px solid #D8D1C2;
+  height: 4px;
+}
+
+/* Subtle diagonal hatch pattern for forecast zone accents */
+.forecast-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(18, 22, 29, 0.024) 0px,
+    rgba(18, 22, 29, 0.024) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+/* Hide scrollbars cleanly on horizontal mobile strip */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Refined archival scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFECE3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7C0B0;
+  border-radius: 9999px;
+  border: 2px solid #EFECE3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9E9583;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-up {
+  animation: cardFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-up,
+  .animate-modal-in {
+    animation: none;
+  }
+}

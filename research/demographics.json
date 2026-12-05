@@ -1,0 +1,349 @@
+[
+  {
+    "id": "global-population-2100",
+    "category": "demographics",
+    "categoryLabel": "人口・医療",
+    "title": "世界人口の長期推移 (2000–2100)",
+    "subtitle": "国連WPP 2024とIHME人口予測モデル（Vollset et al., 2020）の比較",
+    "unit": "億人",
+    "yAxisLabel": "世界人口（億人）",
+    "logScale": false,
+    "forecastStartYear": 2024,
+    "horizonYear": 2100,
+    "headlineStat": {
+      "year": 2100,
+      "valueText": "87.9億人（IHME） / 101.8億人（国連）",
+      "deltaText": "ピーク時期：2064年（IHME） vs 2084年（国連）"
+    },
+    "tags": ["複数論文比較", "信頼区間あり"],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "世界人口が今世紀中にピークアウトして減少に転じるという見通しでは主要研究が一致しつつあるが、その時期と規模には約20年・14億人の差がある。国連（WPP 2024）は2084年頃に約102.9億人で頂点に達し2100年に101.8億人になると予測する一方、IHME（Vollset et al., 2020）は女性の教育普及と避妊アクセス改善を織り込み、2064年に97.3億人でピークを迎えた後、2100年には87.9億人へ減少すると予測している。",
+    "divergenceNote": "国連WPP 2024は過去の合計特殊出生率（TFR）推移をベイズ階層モデルで外挿するのに対し、IHMEモデルは女性の教育年数上昇と近代的避妊の充足率を説明変数に組み込むため、出生率低下がより速く進み、ピークが約20年早く・約5.6億人低くなる。さらに2024年のGBD 2021出生率研究では2100年の世界TFRが1.59まで低下すると報告され、人口減少の早期化を示唆している。",
+    "assumptions": [
+      "IHME基準シナリオ：女性の教育年数と避妊アクセスが過去の趨勢に沿って改善し、2100年の世界TFRが1.66まで低下する。",
+      "IHME SDGsシナリオ：2030年までに女子教育と避妊ニーズのSDGs目標を完全達成した場合、2100年の世界人口は62.9億人となる。",
+      "国連WPP 2024中位推計：出生率低下を反映しつつも、サハラ以南アフリカなどの人口増加が今世紀後半まで持続すると見込む。"
+    ],
+    "caveat": "2000–2024年実績値（UN WPP 2024）、国連2030/2050/2084/2100年公表値と95%予測区間（2050年: 94.2–99.0億人、2100年: 90.5–114.4億人）、およびIHME論文の2064年ピーク（97.3億人, 95%UI: 88.4–109.0）・2100年値（87.9億人, 95%UI: 68.3–118.0；SDGsシナリオ 62.9億人）は原典公表値に基づく。中間年の10年刻み数値および上下限バンドは公表された傾向曲線に沿って滑らかに補間している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Fertility, mortality, migration, and population scenarios for 195 countries and territories from 2017 to 2100: a forecasting analysis for the Global Burden of Disease Study",
+        "authors": "Vollset SE, Goren E, Yuan CW, et al.",
+        "year": 2020,
+        "venue": "The Lancet",
+        "peerReviewed": true,
+        "doi": "10.1016/S0140-6736(20)30677-2",
+        "url": "https://doi.org/10.1016/S0140-6736(20)30677-2",
+        "methodTag": "教育・避妊普及組込モデル",
+        "keyAssumption": "女性の教育到達水準と避妊ニーズ充足率の向上が出生率低下を加速させ、195か国中183か国が2100年までに人口置換水準2.1を下回ると仮定。"
+      },
+      {
+        "id": "p2",
+        "title": "World Population Prospects 2024: Summary of Results",
+        "authors": "United Nations Department of Economic and Social Affairs (UN DESA), Population Division",
+        "year": 2024,
+        "venue": "United Nations",
+        "peerReviewed": false,
+        "doi": "10.18356/9789211065138",
+        "url": "https://population.un.org/wpp/",
+        "methodTag": "ベイズ階層・確率的人口予測",
+        "keyAssumption": "237の国・地域の歴史的出生・死亡・移動データからベイズ階層モデルで将来の確率的軌道を算出（中位推計および95%予測区間）。"
+      },
+      {
+        "id": "p3",
+        "title": "Global fertility in 204 countries and territories, 1950–2021, with forecasts to 2100: a comprehensive demographic analysis for the Global Burden of Disease Study 2021",
+        "authors": "GBD 2021 Fertility and Forecasting Collaborators",
+        "year": 2024,
+        "venue": "The Lancet",
+        "peerReviewed": true,
+        "doi": "10.1016/S0140-6736(24)00550-6",
+        "url": "https://doi.org/10.1016/S0140-6736(24)00550-6",
+        "methodTag": "GBD 2021出生率予測",
+        "keyAssumption": "世界TFRが2021年の2.23から2050年に1.83（95%UI: 1.59–2.08）、2100年に1.59（1.25–1.96）へ低下し、97%超の国・地域が置換水準未満になると予測。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "実績値（UN WPP 2024）",
+        "paperId": "p2",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 2000, "value": 61.7 },
+          { "year": 2010, "value": 70.2 },
+          { "year": 2020, "value": 79.0 },
+          { "year": 2024, "value": 81.6 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "国連 WPP 2024（中位推計・95%予測区間）",
+        "paperId": "p2",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 81.6, "low": 81.6, "high": 81.6 },
+          { "year": 2030, "value": 85.7, "low": 85.0, "high": 86.4 },
+          { "year": 2040, "value": 92.0, "low": 90.4, "high": 93.6 },
+          { "year": 2050, "value": 96.6, "low": 94.2, "high": 99.0 },
+          { "year": 2060, "value": 100.0, "low": 95.8, "high": 104.2 },
+          { "year": 2070, "value": 102.0, "low": 95.6, "high": 108.4 },
+          { "year": 2080, "value": 102.8, "low": 94.4, "high": 111.5 },
+          { "year": 2084, "value": 102.9, "low": 93.8, "high": 112.4 },
+          { "year": 2090, "value": 102.7, "low": 92.6, "high": 113.4 },
+          { "year": 2100, "value": 101.8, "low": 90.5, "high": 114.4 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "IHME 基準シナリオ（Vollset et al., 2020・95%UI）",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 81.6, "low": 81.6, "high": 81.6 },
+          { "year": 2030, "value": 85.0, "low": 83.2, "high": 86.9 },
+          { "year": 2040, "value": 90.6, "low": 86.6, "high": 94.8 },
+          { "year": 2050, "value": 94.6, "low": 88.2, "high": 101.8 },
+          { "year": 2060, "value": 97.0, "low": 88.5, "high": 107.2 },
+          { "year": 2064, "value": 97.3, "low": 88.4, "high": 109.0 },
+          { "year": 2070, "value": 96.9, "low": 86.4, "high": 111.0 },
+          { "year": 2080, "value": 95.0, "low": 81.8, "high": 114.0 },
+          { "year": 2090, "value": 91.8, "low": 75.4, "high": 116.4 },
+          { "year": 2100, "value": 87.9, "low": 68.3, "high": 118.0 }
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "IHME SDGs達成シナリオ（2100年 62.9億人）",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 81.6 },
+          { "year": 2030, "value": 84.2 },
+          { "year": 2040, "value": 87.8 },
+          { "year": 2050, "value": 88.9 },
+          { "year": 2060, "value": 87.2 },
+          { "year": 2070, "value": 82.6 },
+          { "year": 2080, "value": 76.4 },
+          { "year": 2090, "value": 69.5 },
+          { "year": 2100, "value": 62.9 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "global-dementia-2050",
+    "category": "demographics",
+    "categoryLabel": "人口・医療",
+    "title": "世界の認知症患者数予測 (2019–2050)",
+    "subtitle": "GBD 2019予測とWHO推計、修正可能リスク要因の相殺効果",
+    "unit": "百万人",
+    "yAxisLabel": "認知症患者数（百万人）",
+    "logScale": false,
+    "forecastStartYear": 2019,
+    "horizonYear": 2050,
+    "headlineStat": {
+      "year": 2050,
+      "valueText": "1億5,280万人（152.8百万人）",
+      "deltaText": "2019年比 +166%（約2.7倍）"
+    },
+    "tags": ["複数論文比較", "信頼区間あり"],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "GBD 2019認知症予測共同研究（The Lancet Public Health, 2022）は、世界の認知症患者数が2019年の5,740万人（95%UI: 5,040万–6,510万人）から2050年には1億5,280万人（95%UI: 1億3,080万–1億7,590万人）へと約2.7倍に急増すると予測している。年齢標準化有病率自体はほぼ横ばい（+0.1%）であるにもかかわらず、世界的な人口増加と高齢化が患者数激増の主因となる。",
+    "divergenceNote": "GBD 2019予測（2050年 152.8百万人）とWHO報告書（2050年 139.0百万人）は約1,380万人の差がある。GBD 2019は最新の国別疫学データに加え、教育年数上昇による減少効果（-620万人）と高BMI・高空腹時血糖・喫煙による増加効果（+680万人）の相殺を明示的に回帰モデルへ組み込んでいる点に特徴がある。",
+    "assumptions": [
+      "人口増加と高齢化が認知症患者数増加の最大ドライバーであり、特にサハラ以南アフリカや北アフリカ・中東で急増する。",
+      "教育水準の改善は2050年までに世界全体で約620万人の認知症患者を減少させる保護要因として働く。",
+      "高BMI・高血糖・喫煙の悪化傾向は2050年までに約680万人の追加患者を生み、教育改善の効果をほぼ相殺する。"
+    ],
+    "caveat": "GBD 2019公表値（2019年: 57.4百万人 [50.4–65.1]、2050年: 152.8百万人 [130.8–175.9]、代謝・喫煙リスク要因寄与 +6.8百万人）およびWHO公表値（2019–2021年基準 約55.2百万人、2030年 78.0百万人、2050年 139.0百万人）は原典に基づき、2030年・2040年の中間点および不確実性区間は人口高齢化曲線に沿って補間している。また「代謝・喫煙リスク増加抑制シナリオ（2050年 146.0百万人）」は原論文の要因分解値（+6.8百万人）を差し引いた仮想比較線である。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Estimation of the global prevalence of dementia in 2019 and forecasted prevalence in 2050: an analysis for the Global Burden of Disease Study 2019",
+        "authors": "GBD 2019 Dementia Forecasting Collaborators",
+        "year": 2022,
+        "venue": "The Lancet Public Health",
+        "peerReviewed": true,
+        "doi": "10.1016/S2468-2667(21)00249-8",
+        "url": "https://doi.org/10.1016/S2468-2667(21)00249-8",
+        "methodTag": "修正可能リスク・人口動態回帰",
+        "keyAssumption": "教育・高BMI・高空腹時血糖・喫煙の4要因の将来トレンドと国連人口推計を組み合わせ、204か国・地域の有病数を予測。"
+      },
+      {
+        "id": "p2",
+        "title": "Global status report on the public health response to dementia",
+        "authors": "World Health Organization (WHO)",
+        "year": 2021,
+        "venue": "World Health Organization",
+        "peerReviewed": false,
+        "doi": "ISBN 978-92-4-003324-5",
+        "url": "https://www.who.int/publications/i/item/9789240033245",
+        "methodTag": "WHO国際疫学統合推計",
+        "keyAssumption": "Global Health Estimates 2019および地域別有病率データに国連人口予測を適用し、2030年7,800万人・2050年1億3,900万人と推計。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "GBD 2019 基準予測（95%不確実性区間）",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2019, "value": 57.4, "low": 50.4, "high": 65.1 },
+          { "year": 2030, "value": 83.2, "low": 72.5, "high": 95.1 },
+          { "year": 2040, "value": 115.6, "low": 99.8, "high": 132.8 },
+          { "year": 2050, "value": 152.8, "low": 130.8, "high": 175.9 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "WHO グローバル報告書（2021年推計）",
+        "paperId": "p2",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2019, "value": 55.2 },
+          { "year": 2030, "value": 78.0 },
+          { "year": 2040, "value": 106.5 },
+          { "year": 2050, "value": 139.0 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "代謝・喫煙リスク増加抑制時（+6.8百万人を回避）",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2019, "value": 57.4 },
+          { "year": 2030, "value": 81.4 },
+          { "year": 2040, "value": 111.5 },
+          { "year": 2050, "value": 146.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "global-amr-deaths-2050",
+    "category": "demographics",
+    "categoryLabel": "人口・医療",
+    "title": "薬剤耐性菌(AMR)による世界の年間死亡数予測 (1990–2050)",
+    "subtitle": "GBD 2021 / GRAM研究による直接起因死・関連死と介入シナリオ",
+    "unit": "万人/年",
+    "yAxisLabel": "年間死亡数（万人/年）",
+    "logScale": false,
+    "forecastStartYear": 2021,
+    "horizonYear": 2050,
+    "headlineStat": {
+      "year": 2050,
+      "valueText": "直接起因 191万人/年（関連 822万人/年）",
+      "deltaText": "2021年比 直接起因 +67.5%（関連 +74.5%）"
+    },
+    "tags": ["介入シナリオあり", "信頼区間あり"],
+    "hasMultiPaperComparison": false,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "GBD 2021薬剤耐性共同研究（The Lancet, 2024）によると、細菌性AMRに直接起因する世界の年間死亡数は2021年の114万人（95%UI: 100万–128万人）から2050年には191万人（95%UI: 156万–226万人）へ急増し、AMRが関与した関連死亡数は471万人から822万人（95%UI: 685万–965万人）に達すると予測されている。一方で、重症感染症への医療アクセス改善やグラム陰性菌向け新薬開発によって数千万人の命を救えることも示された。",
+    "divergenceNote": "1990年から2021年にかけて5歳未満児のAMR死亡は半減以上した一方、70歳以上の高齢者では80%以上増加しており、2050年に向けた急増は高齢化と重症感染症増加が牽引する。基準シナリオ（2025–2050年累計で直接起因死3,910万人・関連死1億6,900万人）に対し、医療ケア改善シナリオでは累計9,200万人（95%UI: 8,280万–1億200万人）、グラム陰性菌新薬シナリオでは累計1,110万人の死亡回避が可能と試算されている。",
+    "assumptions": [
+      "基準シナリオ：過去の抗菌薬耐性率・人口高齢化・感染症死亡率のトレンドが2050年まで継続する。",
+      "医療ケア改善シナリオ：重症感染症の標準治療・診断・適切な抗菌薬アクセスを世界規模で改善する（2025–2050年累計9,200万人回避）。",
+      "グラム陰性菌新薬シナリオ：カルバペネム耐性菌など主要グラム陰性菌に有効な新規抗菌薬パイプラインが継続的に実用化される（同累計1,110万人回避）。"
+    ],
+    "caveat": "1990年（直接起因 106万人 [84.1–127], 関連 478万人 [400–555]）、2021年（直接起因 114万人 [100–128], 関連 471万人 [423–519]）、および2050年基準シナリオ（直接起因 191万人 [156–226], 関連 822万人 [685–965]）は原論文公表値である。2000・2010・2030・2040年の中間値は傾向に沿って補間している。また原論文は2つの介入シナリオについて2025–2050年累計回避死亡数（医療改善: 9,200万人, 新薬: 1,110万人）を公表しているため、各介入系列の年次推移は基準累計値（関連死1億6,900万人・起因死3,910万人）からの累計回避数と面積が整合する漸減曲線として推計表示している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Global burden of bacterial antimicrobial resistance 1990–2021: a systematic analysis with forecasts to 2050",
+        "authors": "GBD 2021 Antimicrobial Resistance Collaborators",
+        "year": 2024,
+        "venue": "The Lancet",
+        "peerReviewed": true,
+        "doi": "10.1016/S0140-6736(24)01867-1",
+        "url": "https://doi.org/10.1016/S0140-6736(24)01867-1",
+        "methodTag": "GRAM多段階統計・反事実予測",
+        "keyAssumption": "204か国・地域の22病原体・84の病原体×薬剤組合せをモデル化し、2025–2050年の基準軌道と2つの介入シナリオを比較。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "実績：AMR直接起因死亡（1990–2021・95%UI）",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 1990, "value": 106, "low": 84.1, "high": 127 },
+          { "year": 2000, "value": 109, "low": 89, "high": 128 },
+          { "year": 2010, "value": 112, "low": 95, "high": 128 },
+          { "year": 2021, "value": 114, "low": 100, "high": 128 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "基準予測：AMR直接起因死亡（2050年 191万人・95%UI）",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2021, "value": 114, "low": 100, "high": 128 },
+          { "year": 2030, "value": 135, "low": 116, "high": 155 },
+          { "year": 2040, "value": 162, "low": 135, "high": 190 },
+          { "year": 2050, "value": 191, "low": 156, "high": 226 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "AMR関連死亡（実績＋基準予測：2050年 822万人・95%UI）",
+        "paperId": "p1",
+        "kind": "pessimistic",
+        "dashed": true,
+        "points": [
+          { "year": 1990, "value": 478, "low": 400, "high": 555 },
+          { "year": 2000, "value": 475, "low": 408, "high": 542 },
+          { "year": 2010, "value": 473, "low": 416, "high": 530 },
+          { "year": 2021, "value": 471, "low": 423, "high": 519 },
+          { "year": 2030, "value": 565, "low": 495, "high": 640 },
+          { "year": 2040, "value": 688, "low": 585, "high": 798 },
+          { "year": 2050, "value": 822, "low": 685, "high": 965 }
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "グラム陰性菌新薬シナリオ（直接起因・累計1,110万人回避）",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2021, "value": 114 },
+          { "year": 2030, "value": 112 },
+          { "year": 2040, "value": 107 },
+          { "year": 2050, "value": 102 }
+        ]
+      },
+      {
+        "id": "s5",
+        "label": "医療ケア改善シナリオ（AMR関連・累計9,200万人回避）",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2021, "value": 471 },
+          { "year": 2030, "value": 365 },
+          { "year": 2040, "value": 255 },
+          { "year": 2050, "value": 195 }
+        ]
+      }
+    ]
+  }
+]

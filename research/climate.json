@@ -1,0 +1,345 @@
+[
+  {
+    "id": "global-temperature-2100",
+    "category": "climate",
+    "categoryLabel": "気候・環境",
+    "title": "世界平均気温の上昇予測 (1980–2100、産業革命前比)",
+    "subtitle": "IPCC AR6（SSP1-1.9 / SSP2-4.5 / SSP5-8.5）とパリ協定誓約達成時の経路比較",
+    "unit": "°C",
+    "yAxisLabel": "産業革命前（1850–1900年）比の気温上昇 (°C)",
+    "logScale": false,
+    "forecastStartYear": 2021,
+    "horizonYear": 2100,
+    "headlineStat": {
+      "year": 2100,
+      "valueText": "+1.4°C 〜 +4.4°C",
+      "deltaText": "SSP1-1.9は1.4°C（1.0–1.8°C）、現行中間経路SSP2-4.5は2.7°C（2.1–3.5°C）"
+    },
+    "tags": [
+      "シナリオ比較",
+      "信頼区間あり",
+      "複数論文比較"
+    ],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "IPCC第6次評価報告書（AR6 WG1）およびCMIP6（ScenarioMIP）の統合予測では、2081–2100年の世界平均気温上昇（1850–1900年比）は排出経路により大きく分岐する。超低排出のSSP1-1.9では今世紀末に+1.4°C（非常に可能性が高い範囲: 1.0–1.8°C）へ収束する一方、中間経路SSP2-4.5では+2.7°C（2.1–3.5°C）、高排出SSP5-8.5では+4.4°C（3.3–5.7°C）に達する。またMeinshausenら（2022）は、COP26までのパリ協定NDCおよび長期ネットゼロ誓約をすべて期限通りに完全履行できれば、ピーク気温上昇を1.9–2.0°C（5–95%範囲: 1.4–2.8°C）と2°C未満に抑えうることを示した。",
+    "divergenceNote": "2040年頃までは過去の累積排出と気候慣性により全シナリオが+1.5°C前後で重なるが、今世紀後半の脱炭素速度（ネガティブエミッション導入や化石燃料依存度）によって2100年に向けて最大3°C以上の差が開く。またMeinshausenら（2022）が示す「誓約ベースの約1.9°C」と、実行ギャップを含む現行政策ベース（約2.7°C近傍）との間には依然として大きな乖離が存在する。",
+    "assumptions": [
+      "基準期間は産業革命前（1850–1900年平均）とし、2011–2020年の観測平均温暖化は+1.09°C（0.95–1.20°C）。",
+      "IPCC AR6 Table SPM.1の評価値（CMIP6モデル群と観測的制約・平衡気候感度評価の統合）を主要アンカーとして使用。",
+      "Meinshausen et al. (2022) はCOP26時点で提出された条件付き・無条件NDCと長期ネットゼロ目標の完全・適時履行を前提とする。"
+    ],
+    "caveat": "IPCC AR6 Table SPM.1は単年値ではなく20年移動平均（2021–2040年、2041–2060年、2081–2100年）を報告しているため、グラフ上の各期間中央年（2030年、2050年、2090年）に評価値を配置し、2020年・2040年・2060–2080年・2100年の各点は公表曲線に沿って滑らかに補間している。また1980–2010年の観測値はAR6第2章の10年平均（HadCRUT5等）に基づく。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change",
+        "authors": "IPCC (Masson-Delmotte, V. et al., eds.)",
+        "year": 2021,
+        "venue": "Cambridge University Press / IPCC",
+        "peerReviewed": true,
+        "doi": "10.1017/9781009157896",
+        "url": "https://doi.org/10.1017/9781009157896",
+        "methodTag": "マルチモデル統合・観測制約評価",
+        "keyAssumption": "5つの主要SSPシナリオに基づく温室効果ガス・エアロゾル排出経路と観測に基づく気候感度評価の統合。"
+      },
+      {
+        "id": "p2",
+        "title": "Realization of Paris Agreement pledges may limit warming just below 2 °C",
+        "authors": "Meinshausen, M. et al.",
+        "year": 2022,
+        "venue": "Nature",
+        "peerReviewed": true,
+        "doi": "10.1038/s41586-022-04553-z",
+        "url": "https://doi.org/10.1038/s41586-022-04553-z",
+        "methodTag": "確率的気候モデル (MAGICC)",
+        "keyAssumption": "COP26までに提出された全ての条件付き・無条件NDCおよび長期ネットゼロ誓約が期限通りに完全実行されると仮定。"
+      },
+      {
+        "id": "p3",
+        "title": "Climate model projections from the Scenario Model Intercomparison Project (ScenarioMIP) of CMIP6",
+        "authors": "Tebaldi, C. et al.",
+        "year": 2021,
+        "venue": "Earth System Dynamics",
+        "peerReviewed": true,
+        "doi": "10.5194/esd-12-253-2021",
+        "url": "https://doi.org/10.5194/esd-12-253-2021",
+        "methodTag": "CMIP6マルチモデルアンサンブル",
+        "keyAssumption": "CMIP6に参加する全球気候モデル群によるScenarioMIP統一実験プロトコルに基づく将来気温応答。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s_hist",
+        "label": "観測値（1850–1900年比）",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 1985, "value": 0.46 },
+          { "year": 1995, "value": 0.58 },
+          { "year": 2005, "value": 0.71 },
+          { "year": 2015, "value": 1.09, "low": 0.95, "high": 1.2 },
+          { "year": 2020, "value": 1.15, "low": 1.0, "high": 1.28 }
+        ]
+      },
+      {
+        "id": "s_ssp119",
+        "label": "SSP1-1.9（1.5°C目標・超低排出）",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": false,
+        "points": [
+          { "year": 2020, "value": 1.15, "low": 1.0, "high": 1.28 },
+          { "year": 2030, "value": 1.5, "low": 1.2, "high": 1.7 },
+          { "year": 2040, "value": 1.58, "low": 1.2, "high": 1.9 },
+          { "year": 2050, "value": 1.6, "low": 1.2, "high": 2.0 },
+          { "year": 2060, "value": 1.55, "low": 1.15, "high": 1.95 },
+          { "year": 2070, "value": 1.5, "low": 1.1, "high": 1.9 },
+          { "year": 2080, "value": 1.45, "low": 1.05, "high": 1.85 },
+          { "year": 2090, "value": 1.4, "low": 1.0, "high": 1.8 },
+          { "year": 2100, "value": 1.4, "low": 1.0, "high": 1.8 }
+        ]
+      },
+      {
+        "id": "s_ssp245",
+        "label": "SSP2-4.5（中間・現行政策近傍）",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": false,
+        "points": [
+          { "year": 2020, "value": 1.15, "low": 1.0, "high": 1.28 },
+          { "year": 2030, "value": 1.5, "low": 1.2, "high": 1.8 },
+          { "year": 2040, "value": 1.75, "low": 1.4, "high": 2.15 },
+          { "year": 2050, "value": 2.0, "low": 1.6, "high": 2.5 },
+          { "year": 2060, "value": 2.2, "low": 1.75, "high": 2.75 },
+          { "year": 2070, "value": 2.4, "low": 1.9, "high": 3.0 },
+          { "year": 2080, "value": 2.55, "low": 2.0, "high": 3.25 },
+          { "year": 2090, "value": 2.7, "low": 2.1, "high": 3.5 },
+          { "year": 2100, "value": 2.75, "low": 2.15, "high": 3.6 }
+        ]
+      },
+      {
+        "id": "s_ssp585",
+        "label": "SSP5-8.5（化石燃料依存・高排出）",
+        "paperId": "p1",
+        "kind": "pessimistic",
+        "dashed": false,
+        "points": [
+          { "year": 2020, "value": 1.15, "low": 1.0, "high": 1.28 },
+          { "year": 2030, "value": 1.6, "low": 1.3, "high": 1.9 },
+          { "year": 2040, "value": 2.0, "low": 1.6, "high": 2.45 },
+          { "year": 2050, "value": 2.4, "low": 1.9, "high": 3.0 },
+          { "year": 2060, "value": 2.9, "low": 2.25, "high": 3.65 },
+          { "year": 2070, "value": 3.4, "low": 2.6, "high": 4.35 },
+          { "year": 2080, "value": 3.9, "low": 2.95, "high": 5.05 },
+          { "year": 2090, "value": 4.4, "low": 3.3, "high": 5.7 },
+          { "year": 2100, "value": 4.65, "low": 3.5, "high": 6.0 }
+        ]
+      },
+      {
+        "id": "s_meinshausen_pledges",
+        "label": "パリ協定NDC＋ネットゼロ完全履行（Meinshausen 2022）",
+        "paperId": "p2",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2020, "value": 1.15, "low": 1.0, "high": 1.28 },
+          { "year": 2030, "value": 1.5, "low": 1.2, "high": 1.8 },
+          { "year": 2040, "value": 1.7, "low": 1.3, "high": 2.2 },
+          { "year": 2050, "value": 1.85, "low": 1.35, "high": 2.5 },
+          { "year": 2060, "value": 1.95, "low": 1.4, "high": 2.7 },
+          { "year": 2070, "value": 1.95, "low": 1.4, "high": 2.8 },
+          { "year": 2080, "value": 1.95, "low": 1.4, "high": 2.8 },
+          { "year": 2090, "value": 1.9, "low": 1.4, "high": 2.8 },
+          { "year": 2100, "value": 1.9, "low": 1.4, "high": 2.8 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "global-food-demand-2050",
+    "category": "climate",
+    "categoryLabel": "気候・環境",
+    "title": "2050年の世界食料需要の増加率予測 (2010年比、2010–2050)",
+    "subtitle": "57本の国際食料安全保障研究のメタ分析によるSSP別・気候変動影響別の需要増予測",
+    "unit": "%増 (2010年比)",
+    "yAxisLabel": "2010年比の総食料需要増加率 (%)",
+    "logScale": false,
+    "forecastStartYear": 2020,
+    "horizonYear": 2050,
+    "headlineStat": {
+      "year": 2050,
+      "valueText": "+35% 〜 +56%",
+      "deltaText": "気候変動影響を加味すると +30% 〜 +62% に幅が拡大（2010年比）"
+    },
+    "tags": [
+      "シナリオ比較",
+      "信頼区間あり",
+      "メタ分析"
+    ],
+    "hasMultiPaperComparison": false,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "van Dijkら（2021）がNature Food誌で発表した57本の主要食料需給予測研究のメタ分析によれば、2010年から2050年にかけて世界の総食料需要は、気候変動を考慮しない標準的な社会経済シナリオ（SSP）全体で+35%〜+56%増加すると予測される。特に人口増加が抑制され持続可能な食生活へ移行するSSP1では+41%にとどまる一方、中道シナリオSSP2では+51%に達する。さらに気候変動による収量や価格への影響を加味した場合、研究間の予測レンジは+30%〜+62%へと上下に拡大する。",
+    "divergenceNote": "かつて広く引用された「2050年までに食料生産を2倍（+100%）にする必要がある」という通説とは異なり、近年の統合的メタ分析では+35%〜+56%（気候変動込みで+30%〜+62%）が中心レンジとなる。予測幅を生む最大の要因は人口増加率と1人当たり所得・食生活（動物性食品比率）の変化であり、気候変動は全体レンジを広げるものの統計的には社会経済経路の差が支配的である。",
+    "assumptions": [
+      "2010年を基準（0%増）として、2050年までの総食料消費量（カロリーベース等の調和済み指標）の累積増加率を比較。",
+      "57本の査読付き研究および主要機関モデル（IMPACT、GLOBIOM、MAGNET等）をSSP枠組みに沿って調和・統合。",
+      "気候変動ありレンジ（+30%〜+62%）は、SSPとRCP（代表的な気候シナリオ）を組み合わせたモデル群の広がりを反映。"
+    ],
+    "caveat": "van Dijk et al. (2021) の主たる報告値は2010年比での2050年累積変化率（気候変動なし+35%〜+56%、気候変動あり+30%〜+62%、SSP1:+41%、SSP2:+51%）であり、途中の2020年・2030年・2040年の各点は2010年（0%）と2050年公表値の間を滑らかに補間した軌道である。また気候変動込みレンジ系列の中央値は上下限（+30%・+62%）の中点（+46%）として表現している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "A meta-analysis of projected global food demand and population at risk of hunger for the period 2010–2050",
+        "authors": "van Dijk, M., Morley, T., Rau, M. L., & Saghai, Y.",
+        "year": 2021,
+        "venue": "Nature Food",
+        "peerReviewed": true,
+        "doi": "10.1038/s43016-021-00322-9",
+        "url": "https://doi.org/10.1038/s43016-021-00322-9",
+        "methodTag": "系統的レビュー・メタ分析 (57研究)",
+        "keyAssumption": "人口・GDP・1人当たりカロリー摂取量・気候変動シナリオ（SSP×RCP）で57件の食料モデル予測を標準化・回帰統合。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s_ssp1",
+        "label": "SSP1（持続可能社会・気候変動なし）",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": false,
+        "points": [
+          { "year": 2010, "value": 0 },
+          { "year": 2020, "value": 10 },
+          { "year": 2030, "value": 21 },
+          { "year": 2040, "value": 31 },
+          { "year": 2050, "value": 41 }
+        ]
+      },
+      {
+        "id": "s_ssp2",
+        "label": "SSP2（中道シナリオ・気候変動なし基準）",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": false,
+        "points": [
+          { "year": 2010, "value": 0 },
+          { "year": 2020, "value": 13, "low": 9, "high": 14 },
+          { "year": 2030, "value": 26, "low": 18, "high": 28 },
+          { "year": 2040, "value": 39, "low": 26, "high": 42 },
+          { "year": 2050, "value": 51, "low": 35, "high": 56 }
+        ]
+      },
+      {
+        "id": "s_climate_range",
+        "label": "気候変動影響込み・全SSP統合レンジ（+30%〜+62%）",
+        "paperId": "p1",
+        "kind": "pessimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2010, "value": 0 },
+          { "year": 2020, "value": 11, "low": 7, "high": 15 },
+          { "year": 2030, "value": 23, "low": 15, "high": 31 },
+          { "year": 2040, "value": 35, "low": 22, "high": 47 },
+          { "year": 2050, "value": 46, "low": 30, "high": 62 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "global-plastic-waste-2040",
+    "category": "climate",
+    "categoryLabel": "気候・環境",
+    "title": "世界の海洋・水圏への年間プラスチック流出量予測 (2016–2040)",
+    "subtitle": "なりゆき（BAU）・現行誓約・システム変革シナリオの比較（Lau et al., 2020）",
+    "unit": "百万トン/年",
+    "yAxisLabel": "水圏・海洋への年間プラスチック流出量 (百万トン/年)",
+    "logScale": false,
+    "forecastStartYear": 2020,
+    "horizonYear": 2040,
+    "headlineStat": {
+      "year": 2040,
+      "valueText": "5.8 〜 29 百万トン/年",
+      "deltaText": "システム変革でBAU比約78–80%削減可能（現行誓約のみでは約7%減にとどまる）"
+    },
+    "tags": [
+      "シナリオ比較",
+      "物質フローモデル"
+    ],
+    "hasMultiPaperComparison": false,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "Lauら（2020）がScience誌で発表したグローバル物質フローモデル（Plastics-to-Oceanモデル）によると、追加対策を行わないなりゆき（BAU）シナリオでは、世界の海洋・水圏への年間プラスチック流出量は2016年の1,100万トンから2040年には約3倍の2,900万トン/年へと急増する。現在各国政府や企業が掲げている「現行の誓約（Current Commitments）」をすべて達成しても2040年の流出量は約2,700万トン/年（BAU比約7%減）にとどまるが、プラスチック削減・代替・回収拡大・リサイクル・安全処分を同時実行する「システム変革（System Change）」シナリオでは、2040年の流出量をBAU比約78–80%減（2016年比40%減の約5〜6.6百万トン/年）まで抑えられる。",
+    "divergenceNote": "単一の対策（リサイクル拡大のみ、あるいは規制のみ）ではなく、生産・消費の削減（上流）と廃棄物回収・再生インフラ（下流）を同時に推進した場合のみ約80%削減が実現する。一方で、陸上環境も含めた総流出量はBAUで2016年約3,000万トン→2040年約8,000万トンに達し、システム変革を行っても2040年までの累積7億1,000万トンが環境中に流出するため、ゼロ汚染にはさらなる技術革新が不可欠とされる。",
+    "assumptions": [
+      "2016年の水圏（海洋・淡水）への年間プラスチック流出量1,100万トンをモデル基準値とする。",
+      "Current Commitmentsは2019年時点の各国政府・主要企業の既存公約が完全達成されるケースを想定。",
+      "System Change Scenarioは削減・代替・設計変更・回収拡大・リサイクル・適正処分の全介入を2020年代から即時・世界規模で導入する想定。"
+    ],
+    "caveat": "Lau et al. (2020) は主に2016年基準値（1,100万トン/年）と2040年予測値（BAU: 2,900万トン/年、Current Commitments: BAU比約7%減の約2,700万トン/年、System Change: BAU比78–82%減・2016年比40%減の約5〜6.6百万トン/年）を報告している。グラフではSystem Changeの2040年代表値を5.8百万トン/年（BAU比80%減、下限5.0〜上限6.6百万トン/年）とし、2020–2035年の各5年刻み点は公表トレンドに沿って滑らかに補間した。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Evaluating scenarios toward zero plastic pollution",
+        "authors": "Lau, W. W. Y., Shiran, Y., Bailey, R. M., et al.",
+        "year": 2020,
+        "venue": "Science",
+        "peerReviewed": true,
+        "doi": "10.1126/science.aba9475",
+        "url": "https://doi.org/10.1126/science.aba9475",
+        "methodTag": "グローバル物質フロー・経済モデル",
+        "keyAssumption": "世界各国の自治体廃棄物・マイクロプラスチック発生および回収・処理・漏出フローを2016–2040年で動的シミュレーション。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s_bau",
+        "label": "なりゆきシナリオ (BAU)",
+        "paperId": "p1",
+        "kind": "pessimistic",
+        "dashed": false,
+        "points": [
+          { "year": 2016, "value": 11.0 },
+          { "year": 2020, "value": 13.3 },
+          { "year": 2025, "value": 16.5 },
+          { "year": 2030, "value": 20.3 },
+          { "year": 2035, "value": 24.5 },
+          { "year": 2040, "value": 29.0 }
+        ]
+      },
+      {
+        "id": "s_commitments",
+        "label": "現行の誓約シナリオ (Current Commitments・約7%減)",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2016, "value": 11.0 },
+          { "year": 2020, "value": 13.1 },
+          { "year": 2025, "value": 15.9 },
+          { "year": 2030, "value": 19.3 },
+          { "year": 2035, "value": 23.0 },
+          { "year": 2040, "value": 27.0 }
+        ]
+      },
+      {
+        "id": "s_system_change",
+        "label": "システム変革シナリオ (System Change・約80%減)",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": false,
+        "points": [
+          { "year": 2016, "value": 11.0 },
+          { "year": 2020, "value": 11.0, "low": 10.5, "high": 11.5 },
+          { "year": 2025, "value": 9.8, "low": 9.0, "high": 10.6 },
+          { "year": 2030, "value": 8.2, "low": 7.4, "high": 9.1 },
+          { "year": 2035, "value": 6.8, "low": 6.0, "high": 7.7 },
+          { "year": 2040, "value": 5.8, "low": 5.0, "high": 6.6 }
+        ]
+      }
+    ]
+  }
+]
