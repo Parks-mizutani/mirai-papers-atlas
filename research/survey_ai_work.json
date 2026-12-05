@@ -1,0 +1,284 @@
+[
+  {
+    "id": "ai-datacenter-electricity-2035",
+    "category": "energy",
+    "categoryLabel": "エネルギー・資源",
+    "title": "世界のデータセンターとAI消費電力の推移予測(2015–2035)",
+    "subtitle": "IEA「Energy and AI」基本予測とシナリオ分岐およびde Vries・LBNL推計の比較",
+    "unit": "TWh/年",
+    "yAxisLabel": "年間消費電力(TWh/年)",
+    "logScale": false,
+    "forecastStartYear": 2025,
+    "horizonYear": 2035,
+    "headlineStat": {
+      "year": 2035,
+      "valueText": "約1,200TWh/年(幅700–1,700超)",
+      "deltaText": "2024年実績415TWh比で約2.9倍(基本予測)"
+    },
+    "tags": [
+      "複数論文比較",
+      "信頼区間あり",
+      "アンケート選出"
+    ],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "国際エネルギー機関(IEA)の2025年特別報告書「Energy and AI」によると、世界のデータセンター消費電力は2024年に約415TWh(世界総電力需要の約1.5%)へ達した。基本シナリオ(Base Case)では2030年に日本の年間総消費電力を上回る約945TWh(約3%)へ倍増し、2035年には約1,200TWhまで拡大する。一方で計算効率の改善や電力網の接続遅延次第で、2035年の消費電力は700TWh台から1,700TWh超まで大きく分岐する。",
+    "divergenceNote": "予測値が機関・論文間で大きく分かれる主因は対象範囲と制約条件の違いにある。IEA(2024)の「Electricity 2024」は暗号資産マイニングを含め2022年を460TWh・2026年を620–1,050TWhと見積もったが、IEA(2025)は暗号資産を除外し電力網ボトルネック(Headwinds)から積極普及(Lift-Off)まで長期シナリオを分離した。またde Vries(2023)はAI専用GPUサーバー単体の2027年消費電力を85.4–134.0TWhとボトムアップで算出し、Shehabiら(2024)は世界需要の約45%を占める米国データセンター単独で2023年176TWhから2028年325–580TWhへ急増すると見通している。",
+    "assumptions": [
+      "IEA(2025)Base Caseは2024年実績415TWhを出発点に、AIサーバー増設と一定のチップ省電力化・送電網整備を織り込み2030年945TWh・2035年約1,200TWhを算出する。",
+      "IEA(2025)感度レンジは系統接続遅延等を想定したHeadwinds(2035年約700–942TWh)、モデル蒸留や冷却革新が進むHigh Efficiency(同約1,013TWh)、AI導入が加速するLift-Off(同1,700TWh超)で構成される。",
+      "de Vries(2023)はAIサーバー出荷台数と消費電力からAI専用ハードウェア単体の増分(2027年85.4–134.0TWh)を推計しており、従来型サーバーや暗号資産を含まない。",
+      "Shehabiら(2024)LBNL報告書は米国内データセンター(2023年176TWh・米国総電力の4.4%)のみを対象とし、2028年に325–580TWh(同6.7%–12.0%)へ拡大すると試算している。"
+    ],
+    "caveat": "IEA(2025)の2024年実績415TWh・2025年約485TWh・2030年945TWh・2035年約1,200TWh(700–1,700超)、IEA(2024)の2022年460TWh・2026年620–1,050TWh、de Vries(2023)の2027年85.4–134.0TWh、LBNL(2024)の2018年76TWh・2023年176TWh・2028年325–580TWhは各文献公表値に基づく。2015–2022年の世界データセンター実績曲線は2018年205TWh基準と過去5年年率約12%成長から整合的にアンカー補間し、中間年ポイントも滑らかに補間している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Energy and AI",
+        "authors": "International Energy Agency (IEA)",
+        "year": 2025,
+        "venue": "IEA Special Report",
+        "peerReviewed": false,
+        "url": "https://www.iea.org/reports/energy-and-ai",
+        "methodTag": "世界エネルギー・電力網モデル",
+        "keyAssumption": "2024年世界データセンター消費電力415TWhを起点に、AI向け計算需要・チップ効率・系統制約を組み合わせBase Caseと3種の感度シナリオを2035年まで分析。"
+      },
+      {
+        "id": "p2",
+        "title": "Electricity 2024: Analysis and forecast to 2026",
+        "authors": "International Energy Agency (IEA)",
+        "year": 2024,
+        "venue": "IEA Annual Electricity Market Report",
+        "peerReviewed": false,
+        "url": "https://www.iea.org/reports/electricity-2024",
+        "methodTag": "短期市場・暗号資産合算推計",
+        "keyAssumption": "従来型データセンター・AI・暗号資産を合算した2022年実績460TWhを基準に、2026年の世界消費電力を620–1,050TWhと推計。"
+      },
+      {
+        "id": "p3",
+        "title": "The growing energy footprint of artificial intelligence",
+        "authors": "Alex de Vries",
+        "year": 2023,
+        "venue": "Joule",
+        "peerReviewed": true,
+        "doi": "10.1016/j.joule.2023.09.004",
+        "url": "https://doi.org/10.1016/j.joule.2023.09.004",
+        "methodTag": "GPU出荷台数ボトムアップ推計",
+        "keyAssumption": "NVIDIA製などAIサーバーの年間出荷台数拡大と学習・推論稼働率から、AI専用サーバー単体の消費電力を2027年に85.4–134.0TWhと算出。"
+      },
+      {
+        "id": "p4",
+        "title": "2024 United States Data Center Energy Usage Report",
+        "authors": "Arman Shehabi, Sarah J. Smith, Alex Hubbard, Alex Newkirk, Nuoa Lei, Md Abu Bakar Siddik, Billie Holecek, Jonathan Koomey, Eric Masanet, Dale Sartor",
+        "year": 2024,
+        "venue": "Lawrence Berkeley National Laboratory (LBNL)",
+        "peerReviewed": false,
+        "doi": "10.71468/P1WC7Q",
+        "url": "https://escholarship.org/uc/item/32d6m0d1",
+        "methodTag": "米国機器・冷却積上げモデル",
+        "keyAssumption": "米国内の汎用サーバーとAI向けGPUサーバー導入量およびPUE改善を積み上げ、2023年176TWhから2028年325–580TWhへの増加を推計。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "世界実績(データセンター全体・IEA推計基準)",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 2015, "value": 200 },
+          { "year": 2018, "value": 205 },
+          { "year": 2020, "value": 260 },
+          { "year": 2022, "value": 330 },
+          { "year": 2024, "value": 415 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "IEA(2025) Base Caseと感度レンジ(Headwinds–Lift-Off)",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": false,
+        "points": [
+          { "year": 2024, "value": 415, "low": 415, "high": 415 },
+          { "year": 2025, "value": 485, "low": 450, "high": 520 },
+          { "year": 2030, "value": 945, "low": 670, "high": 1150 },
+          { "year": 2035, "value": 1200, "low": 700, "high": 1700 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "IEA(2025) High Efficiency(省電力・冷却革新シナリオ)",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2024, "value": 415 },
+          { "year": 2025, "value": 465 },
+          { "year": 2030, "value": 820 },
+          { "year": 2035, "value": 1013 }
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "IEA(2024) Electricity 2024(暗号資産合算レンジ)",
+        "paperId": "p2",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2022, "value": 460, "low": 460, "high": 460 },
+          { "year": 2024, "value": 630, "low": 530, "high": 730 },
+          { "year": 2026, "value": 835, "low": 620, "high": 1050 }
+        ]
+      },
+      {
+        "id": "s5",
+        "label": "LBNL(2024) 米国データセンター単体推計",
+        "paperId": "p4",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2018, "value": 76 },
+          { "year": 2023, "value": 176, "low": 176, "high": 176 },
+          { "year": 2025, "value": 250, "low": 220, "high": 290 },
+          { "year": 2028, "value": 452, "low": 325, "high": 580 }
+        ]
+      },
+      {
+        "id": "s6",
+        "label": "de Vries(2023) AI専用サーバー単体(世界増分)",
+        "paperId": "p3",
+        "kind": "pessimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2023, "value": 10, "low": 8, "high": 12 },
+          { "year": 2025, "value": 55, "low": 42, "high": 68 },
+          { "year": 2027, "value": 110, "low": 85.4, "high": 134 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ai-automation-timeline-2100",
+    "category": "ai_economy",
+    "categoryLabel": "AI・経済",
+    "title": "AI研究者2,778人が予測する人間業務の自動化到達確率(2025–2100)",
+    "subtitle": "Graceら(2024/2025)による2022年・2023年調査のHLMI/FAOL確率分布とEloundouらタスク露出分析",
+    "unit": "%(到達予測確率)",
+    "yAxisLabel": "累積到達予測確率(%)",
+    "logScale": false,
+    "forecastStartYear": 2025,
+    "horizonYear": 2100,
+    "headlineStat": {
+      "year": 2047,
+      "valueText": "HLMI到達確率50%(2047年)",
+      "deltaText": "2022年調査の2060年予測から13年前倒し"
+    },
+    "tags": [
+      "複数論文比較",
+      "信頼区間あり",
+      "アンケート選出"
+    ],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "Graceら(2024/2025)がトップAI国際会議の採択論文著者2,778名を対象に実施した2023年調査では、あらゆるタスクで単独の機械が人間より安く優れた成果を出す高水準機械知能(HLMI)の到達確率が2027年に10%、2047年に50%に達すると予測された。これは2022年調査の50%予測(2060年)から13年の大幅な前倒しにあたる。全職業の完全自動化(FAOL)も2037年に10%、2116年に50%へ前倒しされ(2022年調査は2164年)、Eloundouら(2024)が示す現代労働市場の高いタスク露出度と響き合う。",
+    "divergenceNote": "同じ研究者コミュニティ内でも「能力面の汎用到達(HLMI)」と「全職業の完全代替(FAOL)」の予測中央値には69年の開き(2047年対2116年)がある。また質問の聞き方(特定年までの確率を問う形式か、一定確率に達する年を問う形式か)で累積確率分布が大きく動く。さらにEloundouら(2024)が指摘する通り、LLM単体で業務の過半が露出する職種は1.8%にとどまる一方、周辺ソフトウェア統合を含めると米国労働者の約19%で業務の半数以上が、約80%で少なくとも1割の業務が影響を受けるため、技術的露出の広がりと完全雇用代替の間には制度・経済面の厚い緩衝帯が存在する。",
+    "assumptions": [
+      "Graceら(2024/2025)の予測は「科学技術の研究が大きな中断なく継続する」という条件下での研究者2,778名の集約分布に基づく。",
+      "HLMIは「補助なしの機械が全タスクを人間の労働者より高品質かつ低コストで遂行できる段階」、FAOLは「人間の全職業が完全に自動化可能になる段階」と定義される。",
+      "Eloundouら(2024)のタスク露出度は米国O*NET職業データの全業務に対し、人間評価者とGPT-4がLLM支援による作業時間50%以上短縮の可否を判定した指標であり、即時の雇用喪失率を意味しない。"
+    ],
+    "caveat": "グラフのアンカー点はGraceら(2024/2025)公表の主要パーセンタイル(2023年調査HLMI:2027年10%・2047年50%、2022年調査HLMI:2029年10%・2060年50%、2023年調査FAOL:2037年10%・2116年50%、2022年調査FAOL:2050年10%・2164年50%)に厳密に一致させ、表示上限2100年まで滑らかな累積分布曲線で補間している。2023年HLMIの帯域は質問フレーミング差等に伴う調査内ばらつきを示す参考幅である。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Thousands of AI Authors on the Future of AI",
+        "authors": "Katja Grace, Julia Fabienne Sandkühler, Harlan Stewart, Benjamin Weinstein-Raun, Stephen Thomas, Zach Stein-Perlman, John Salvatier, Jan Brauner, Rick Korzekwa",
+        "year": 2024,
+        "venue": "arXiv:2401.02843 / Journal of Artificial Intelligence Research (2025)",
+        "peerReviewed": true,
+        "doi": "10.1613/jair.1.19087",
+        "url": "https://arxiv.org/abs/2401.02843",
+        "methodTag": "大規模AI研究者調査(2,778名)",
+        "keyAssumption": "NeurIPS等の採択著者2,778名へ2023年秋に調査を実施し、2022年調査と比較しながらHLMI(50%到達2047年)およびFAOL(50%到達2116年)の累積確率を算出。"
+      },
+      {
+        "id": "p2",
+        "title": "GPTs are GPTs: Labor market impact potential of LLMs",
+        "authors": "Tyna Eloundou, Sam Manning, Pamela Mishkin, Daniel Rock",
+        "year": 2024,
+        "venue": "Science",
+        "peerReviewed": true,
+        "doi": "10.1126/science.adj0998",
+        "url": "https://doi.org/10.1126/science.adj0998",
+        "methodTag": "職業タスク露出度マッピング",
+        "keyAssumption": "汎用技術(GPT)としてのLLMと関連ソフトウェアが米国労働市場の約80%の労働者で10%以上、約19%の労働者で50%以上の業務を加速し得ることを定量化。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "2023年調査HLMI累積到達確率(全タスク人間超え・2,778名)",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": false,
+        "points": [
+          { "year": 2025, "value": 5, "low": 3, "high": 9 },
+          { "year": 2027, "value": 10, "low": 6, "high": 16 },
+          { "year": 2035, "value": 26, "low": 18, "high": 36 },
+          { "year": 2047, "value": 50, "low": 38, "high": 62 },
+          { "year": 2060, "value": 69, "low": 56, "high": 80 },
+          { "year": 2075, "value": 82, "low": 70, "high": 91 },
+          { "year": 2100, "value": 92, "low": 82, "high": 98 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "2022年調査HLMI累積到達確率(前回比較・50%は2060年)",
+        "paperId": "p1",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2025, "value": 3 },
+          { "year": 2029, "value": 10 },
+          { "year": 2040, "value": 24 },
+          { "year": 2047, "value": 34 },
+          { "year": 2060, "value": 50 },
+          { "year": 2075, "value": 66 },
+          { "year": 2100, "value": 81 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "2023年調査FAOL累積到達確率(全職業完全自動化・50%は2116年)",
+        "paperId": "p1",
+        "kind": "pessimistic",
+        "dashed": false,
+        "points": [
+          { "year": 2025, "value": 1 },
+          { "year": 2037, "value": 10 },
+          { "year": 2050, "value": 18 },
+          { "year": 2075, "value": 31 },
+          { "year": 2100, "value": 43 }
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "2022年調査FAOL累積到達確率(前回比較・50%は2164年)",
+        "paperId": "p1",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2025, "value": 0.5 },
+          { "year": 2037, "value": 4 },
+          { "year": 2050, "value": 10 },
+          { "year": 2075, "value": 19 },
+          { "year": 2100, "value": 29 }
+        ]
+      }
+    ]
+  }
+]

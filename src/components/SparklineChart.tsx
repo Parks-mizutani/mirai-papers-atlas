@@ -1,4 +1,4 @@
-import React, { useId, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import type { ForecastIndicator } from '../types/forecast';
 import {
   buildLinePath,
@@ -23,18 +23,17 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
   compact = false,
   variant,
 }) => {
-  const uid = useId().replace(/:/g, '');
   const resolvedVariant = variant ?? (compact ? 'compact' : 'card');
   const isCompact = resolvedVariant === 'compact';
   const isSpotlight = resolvedVariant === 'spotlight';
 
-  const width = isCompact ? 220 : isSpotlight ? 480 : 360;
-  const height = isCompact ? 64 : isSpotlight ? 204 : 156;
+  const width = isCompact ? 220 : isSpotlight ? 500 : 420;
+  const height = isCompact ? 64 : isSpotlight ? 210 : 172;
   const pad = isCompact
     ? { top: 8, right: 10, bottom: 16, left: 8 }
     : isSpotlight
-      ? { top: 22, right: 22, bottom: 26, left: 52 }
-      : { top: 18, right: 18, bottom: 24, left: 46 };
+      ? { top: 22, right: 20, bottom: 26, left: 52 }
+      : { top: 18, right: 18, bottom: 24, left: 48 };
 
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
@@ -59,15 +58,15 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
   const forecastX = mapX(indicator.forecastStartYear);
   const forecastRegionW = Math.max(0, pad.left + plotW - forecastX);
 
-  // Zero-collision rule: only display forecastStartYear X-axis label when >= 38px from both ends
+  // Zero-collision rule: only display forecastStartYear X-axis label when >= 40px from both ends
   const canShowForecastYearLabel =
     !isCompact &&
     showForecastDivider &&
-    forecastX - pad.left >= 38 &&
-    pad.left + plotW - forecastX >= 38;
+    forecastX - pad.left >= 40 &&
+    pad.left + plotW - forecastX >= 40;
 
-  // Show subtle FUTURE / 検証 micro-tag inside forecast zone when width > 55px
-  const canShowForecastTag = !isCompact && showForecastDivider && forecastRegionW > 55;
+  // Show subtle forecast label inside forecast zone when width > 60px
+  const canShowForecastTag = !isCompact && showForecastDivider && forecastRegionW > 60;
 
   const crossesZero = !bounds.effectiveLogScale && bounds.minY < 0 && bounds.maxY > 0;
   const zeroY = crossesZero ? mapY(0) : null;
@@ -86,7 +85,9 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
       const lastIdx = bounds.yTicks.length - 1;
       const i1 = Math.round(lastIdx / 3);
       const i2 = Math.round((lastIdx * 2) / 3);
-      return Array.from(new Set([bounds.yTicks[0], bounds.yTicks[i1], bounds.yTicks[i2], bounds.yTicks[lastIdx]]));
+      return Array.from(
+        new Set([bounds.yTicks[0], bounds.yTicks[i1], bounds.yTicks[i2], bounds.yTicks[lastIdx]]),
+      );
     }
     const first = bounds.yTicks[0];
     const last = bounds.yTicks[bounds.yTicks.length - 1];
@@ -94,12 +95,10 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
     return [first, mid, last];
   }, [bounds.yTicks, isSpotlight]);
 
-  const hatchId = `forecast-hatch-${uid}`;
-
   return (
     <div className="relative w-full select-none">
       {!isCompact && bounds.effectiveLogScale && (
-        <span className="pointer-events-none absolute top-0.5 right-1.5 z-10 rounded border border-[#E4DFD3] bg-white/95 px-1.5 py-0.5 font-tabular text-[8.5px] font-semibold tracking-wider text-[#57534E]">
+        <span className="pointer-events-none absolute top-0.5 right-1 z-10 rounded-md border border-[#c3d2ea] bg-white px-1.5 py-0.5 font-tabular text-[9px] font-semibold tracking-wider text-[#4b5e80]">
           LOG
         </span>
       )}
@@ -107,41 +106,17 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
         viewBox={`0 0 ${width} ${height}`}
         className="block w-full overflow-visible"
         role="img"
-        aria-label={`${indicator.title} の推移グラフ`}
+        aria-label={`${indicator.title}の推移グラフ`}
       >
-        <defs>
-          <pattern
-            id={hatchId}
-            width="6"
-            height="6"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(45)"
-          >
-            <line x1="0" y1="0" x2="0" y2="6" stroke="#12161D" strokeOpacity="0.045" strokeWidth="1" />
-          </pattern>
-        </defs>
-
-        {/* Subtle forecast region tint + archival hatch */}
+        {/* Clean flat AIDB subtle tint for forecast region */}
         {showForecastDivider && (
-          <g>
-            <rect
-              x={forecastX}
-              y={pad.top}
-              width={forecastRegionW}
-              height={plotH}
-              fill={indicator.hasRetrospective ? '#FEF9EE' : '#F3F6FB'}
-              opacity={0.85}
-            />
-            {!isCompact && (
-              <rect
-                x={forecastX}
-                y={pad.top}
-                width={forecastRegionW}
-                height={plotH}
-                fill={`url(#${hatchId})`}
-              />
-            )}
-          </g>
+          <rect
+            x={forecastX}
+            y={pad.top}
+            width={forecastRegionW}
+            height={plotH}
+            fill="#f2f6fc"
+          />
         )}
 
         {/* Horizontal gridlines & Y labels */}
@@ -156,15 +131,15 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
                   x2={pad.left + plotW}
                   y1={y}
                   y2={y}
-                  stroke={idx === 0 ? '#D8D1C2' : '#E7E2D6'}
-                  strokeWidth={idx === 0 ? 1 : 0.8}
-                  strokeDasharray={idx === 0 ? undefined : '2 2.5'}
+                  stroke={idx === 0 ? '#c3d2ea' : '#dce6f4'}
+                  strokeWidth={idx === 0 ? 1 : 0.85}
+                  strokeDasharray={idx === 0 ? undefined : '2.5 2.5'}
                 />
                 <text
-                  x={pad.left - 7}
-                  y={y + 3}
+                  x={pad.left - 8}
+                  y={y + 3.5}
                   textAnchor="end"
-                  className={`fill-[#78716C] font-tabular ${isSpotlight ? 'text-[10.5px]' : 'text-[9.5px]'}`}
+                  className={`fill-[#6f87ad] font-tabular ${isSpotlight ? 'text-[10.5px]' : 'text-[10px]'}`}
                 >
                   {formatAxisNumber(tick, bounds.effectiveLogScale)}
                 </text>
@@ -179,8 +154,8 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
             x2={pad.left + plotW}
             y1={zeroY}
             y2={zeroY}
-            stroke="#78716C"
-            strokeWidth={0.9}
+            stroke="#6f87ad"
+            strokeWidth={0.95}
           />
         )}
 
@@ -192,29 +167,27 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
               x2={forecastX}
               y1={pad.top}
               y2={pad.top + plotH}
-              stroke="#8C8577"
+              stroke="#6f87ad"
               strokeWidth={1}
               strokeDasharray="3 3"
             />
             {canShowForecastTag && (
               <text
                 x={forecastX + 6}
-                y={pad.top + 10}
+                y={pad.top + 11}
                 textAnchor="start"
-                className={`font-tabular font-semibold tracking-wider ${
-                  indicator.hasRetrospective ? 'fill-[#B45309]/80' : 'fill-[#475569]/75'
-                } ${isSpotlight ? 'text-[9px]' : 'text-[8px]'}`}
+                className={`fill-[#4b5e80] font-medium ${isSpotlight ? 'text-[9.5px]' : 'text-[9px]'}`}
               >
-                {indicator.hasRetrospective ? '検証・予測 →' : 'FUTURE →'}
+                {indicator.hasRetrospective ? '検証・予測 →' : '将来予測 →'}
               </text>
             )}
             {canShowForecastYearLabel && (
               <text
                 x={forecastX}
-                y={pad.top + plotH + (isSpotlight ? 16 : 15)}
+                y={pad.top + plotH + (isSpotlight ? 17 : 15)}
                 textAnchor="middle"
-                className={`fill-[#57534E] font-tabular font-semibold ${
-                  isSpotlight ? 'text-[10.5px]' : 'text-[9.5px]'
+                className={`fill-[#4b5e80] font-tabular font-semibold ${
+                  isSpotlight ? 'text-[10.5px]' : 'text-[10px]'
                 }`}
               >
                 {indicator.forecastStartYear}
@@ -239,7 +212,7 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
               key={`band-${s.id}`}
               d={bandPath}
               fill={color}
-              fillOpacity={isSpotlight ? 0.14 : 0.12}
+              fillOpacity={isSpotlight ? 0.13 : 0.11}
               stroke="none"
             />
           );
@@ -252,7 +225,7 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
           const color = resolveSeriesColor(s);
           const dashed = resolveSeriesDashed(s);
           const baseWidth = resolveStrokeWidth(s, isCompact);
-          const strokeWidth = isSpotlight ? baseWidth + 0.25 : baseWidth;
+          const strokeWidth = isSpotlight ? baseWidth + 0.2 : baseWidth;
 
           const validPts = [...s.points]
             .filter(
@@ -273,16 +246,18 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
                 strokeWidth={strokeWidth}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                strokeDasharray={dashed ? (isCompact ? '3 2.5' : isSpotlight ? '5.5 3.5' : '4.5 3') : undefined}
+                strokeDasharray={
+                  dashed ? (isCompact ? '3 2.5' : isSpotlight ? '5.5 3.5' : '4.5 3') : undefined
+                }
               />
               {lastPt && !isCompact && (
                 <circle
                   cx={mapX(lastPt.year)}
                   cy={mapY(lastPt.value)}
-                  r={isSpotlight ? 3.5 : s.kind === 'historical' ? 2.8 : 2.6}
+                  r={isSpotlight ? 3.5 : s.kind === 'historical' ? 2.9 : 2.7}
                   fill={color}
-                  stroke="#FFFFFF"
-                  strokeWidth={isSpotlight ? 1.8 : 1.5}
+                  stroke="#ffffff"
+                  strokeWidth={1.6}
                 />
               )}
             </g>
@@ -292,18 +267,18 @@ export const SparklineChart: React.FC<SparklineChartProps> = ({
         {/* Start and end year axis labels */}
         <text
           x={pad.left}
-          y={pad.top + plotH + (isCompact ? 12 : isSpotlight ? 16 : 15)}
+          y={pad.top + plotH + (isCompact ? 12 : isSpotlight ? 17 : 15)}
           textAnchor="start"
-          className={`fill-[#78716C] font-tabular ${isSpotlight ? 'text-[10.5px]' : 'text-[9.5px]'}`}
+          className={`fill-[#6f87ad] font-tabular ${isSpotlight ? 'text-[10.5px]' : 'text-[10px]'}`}
         >
           {bounds.minYear}
         </text>
         <text
           x={pad.left + plotW}
-          y={pad.top + plotH + (isCompact ? 12 : isSpotlight ? 16 : 15)}
+          y={pad.top + plotH + (isCompact ? 12 : isSpotlight ? 17 : 15)}
           textAnchor="end"
-          className={`fill-[#12161D] font-tabular font-semibold ${
-            isSpotlight ? 'text-[10.5px]' : 'text-[9.5px]'
+          className={`fill-[#0a1a38] font-tabular font-semibold ${
+            isSpotlight ? 'text-[10.5px]' : 'text-[10px]'
           }`}
         >
           {bounds.maxYear}

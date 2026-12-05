@@ -9,39 +9,39 @@ export interface SeriesStyleMeta {
 
 export const SERIES_KIND_META: Record<ForecastSeries['kind'], SeriesStyleMeta> = {
   historical: {
-    color: '#1E293B',
+    color: '#0a1a38',
     labelJa: '実績データ',
     defaultDashed: false,
-    strokeWidth: 2.3,
+    strokeWidth: 2.4,
   },
   baseline: {
-    color: '#2563EB',
+    color: '#3d7be0',
     labelJa: 'ベースライン予測',
     defaultDashed: true,
-    strokeWidth: 2.1,
+    strokeWidth: 2.2,
   },
   alternative_paper: {
-    color: '#D97706',
+    color: '#b07d00',
     labelJa: '別論文モデル',
     defaultDashed: true,
     strokeWidth: 2.1,
   },
   optimistic: {
-    color: '#059669',
+    color: '#1e6f78',
     labelJa: '楽観・低排出シナリオ',
     defaultDashed: true,
-    strokeWidth: 1.9,
+    strokeWidth: 2.0,
   },
   pessimistic: {
-    color: '#DC2626',
+    color: '#a63a3a',
     labelJa: '悲観・高排出シナリオ',
     defaultDashed: true,
-    strokeWidth: 1.9,
+    strokeWidth: 2.0,
   },
 };
 
 export function resolveSeriesColor(series: ForecastSeries): string {
-  return series.color || SERIES_KIND_META[series.kind].color;
+  return SERIES_KIND_META[series.kind].color;
 }
 
 export function resolveSeriesDashed(series: ForecastSeries): boolean {

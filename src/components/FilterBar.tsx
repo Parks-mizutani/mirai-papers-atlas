@@ -1,14 +1,5 @@
 import React from 'react';
-import {
-  ArrowDownWideNarrow,
-  GitCompare,
-  History,
-  Layers,
-  LayoutGrid,
-  Search,
-  TableProperties,
-  X,
-} from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import type { CategoryId } from '../types/forecast';
 import { CATEGORIES } from '../utils/categories';
 
@@ -26,6 +17,9 @@ interface FilterBarProps {
   onToggleUncertainty: () => void;
   onlyRetrospective: boolean;
   onToggleRetrospective: () => void;
+  onlySurveySelected: boolean;
+  onToggleSurveySelected: () => void;
+  surveyCount: number;
 
   searchQuery: string;
   onSearchChange: (q: string) => void;
@@ -51,6 +45,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   onToggleUncertainty,
   onlyRetrospective,
   onToggleRetrospective,
+  onlySurveySelected,
+  onToggleSurveySelected,
+  surveyCount,
   searchQuery,
   onSearchChange,
   sortMode,
@@ -62,13 +59,12 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   onResetFilters,
 }) => {
   return (
-    <div className="sticky top-0 z-30 border-b border-[#E4DFD3] bg-[#F6F4EE]/92 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-        {/* Row 1: Category Tabs + Search */}
+    <div className="sticky top-0 z-30 border-y border-[#c3d2ea] bg-[#f2f6fc]">
+      <div className="mx-auto max-w-6xl px-4 py-3.5 sm:px-6 lg:px-8">
+        {/* Row 1: Unified AIDB Navy Category Tabs + Search */}
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {/* Horizontal-scroll-safe Category Tabs */}
           <div
-            className="no-scrollbar -mx-1 flex items-center gap-1 overflow-x-auto px-1 pb-0.5 lg:pb-0"
+            className="no-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5 lg:pb-0"
             role="tablist"
             aria-label="研究分野フィルター"
           >
@@ -77,16 +73,16 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               role="tab"
               aria-selected={selectedCategory === 'all'}
               onClick={() => onSelectCategory('all')}
-              className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7be0] ${
                 selectedCategory === 'all'
-                  ? 'bg-[#12161D] text-white shadow-[0_2px_8px_-2px_rgba(18,22,29,0.35)]'
-                  : 'text-[#4B5563] hover:bg-[#EAE5D9]/70 hover:text-[#12161D]'
+                  ? 'border-[#0a1a38] bg-[#0a1a38] text-white'
+                  : 'border-[#c3d2ea] bg-white text-[#0a1a38] hover:border-[#0a1a38]'
               }`}
             >
               <span>すべて</span>
               <span
-                className={`font-tabular text-[10.5px] ${
-                  selectedCategory === 'all' ? 'text-[#CBD5E1]' : 'text-[#8C8577]'
+                className={`font-tabular text-[11px] ${
+                  selectedCategory === 'all' ? 'text-[#c3d2ea]' : 'text-[#6f87ad]'
                 }`}
               >
                 {categoryCounts.all}
@@ -102,30 +98,20 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => onSelectCategory(cat.id)}
-                  className={`relative inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7be0] ${
                     active
-                      ? 'bg-[#12161D] text-white shadow-[0_2px_8px_-2px_rgba(18,22,29,0.35)]'
-                      : 'text-[#4B5563] hover:bg-[#EAE5D9]/70 hover:text-[#12161D]'
+                      ? 'border-[#0a1a38] bg-[#0a1a38] text-white'
+                      : 'border-[#c3d2ea] bg-white text-[#0a1a38] hover:border-[#0a1a38]'
                   }`}
                 >
-                  <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: cat.accentDot }}
-                  />
                   <span>{cat.label}</span>
                   <span
-                    className={`font-tabular text-[10.5px] ${
-                      active ? 'text-[#CBD5E1]' : 'text-[#8C8577]'
+                    className={`font-tabular text-[11px] ${
+                      active ? 'text-[#c3d2ea]' : 'text-[#6f87ad]'
                     }`}
                   >
                     {categoryCounts[cat.id]}
                   </span>
-                  {active && (
-                    <span
-                      className="absolute right-2.5 bottom-0 left-2.5 h-[2px] rounded-full"
-                      style={{ backgroundColor: cat.accentBarHex }}
-                    />
-                  )}
                 </button>
               );
             })}
@@ -133,20 +119,20 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
           {/* Search Input */}
           <div className="relative w-full lg:w-80">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#8C8577]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#6f87ad]" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="指標・論文タイトル・著者・誌名で検索..."
-              className="w-full rounded-lg border border-[#DDD6C7] bg-white py-1.5 pr-8 pl-8 text-xs text-[#12161D] placeholder:text-[#9A9284] transition-colors focus:border-[#12161D] focus:ring-2 focus:ring-[#12161D]/10 focus:outline-none"
+              placeholder="指標・論文タイトル・著者・誌名で検索"
+              className="w-full rounded-lg border border-[#c3d2ea] bg-white py-1.5 pr-8 pl-8.5 text-xs text-[#0a1a38] placeholder:text-[#6f87ad] transition-colors focus:border-[#3d7be0] focus:ring-2 focus:ring-[#3d7be0]/25 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange('')}
                 aria-label="検索をクリア"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-[#78716C] hover:bg-[#F6F4EE] hover:text-[#12161D]"
+                className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1 text-[#6f87ad] transition-colors hover:bg-[#f2f6fc] hover:text-[#0a1a38]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -154,53 +140,75 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           </div>
         </div>
 
-        {/* Row 2: Feature Toggle Pills + Sort + View Switcher */}
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E4DFD3]/90 pt-2.5">
+        {/* Row 2: Unified Filter Toggles + Count + Sort + View Switcher */}
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#dce6f4] pt-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={onToggleMultiPaper}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              aria-pressed={onlyMultiPaper}
+              className={`rounded-lg border px-3 py-1.5 text-[11.5px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7be0] ${
                 onlyMultiPaper
-                  ? 'border-[#1D4ED8]/40 bg-[#EDF3FE] text-[#1E40AF]'
-                  : 'border-[#DDD6C7] bg-white/90 text-[#4B5563] hover:border-[#BDB5A4] hover:text-[#12161D]'
+                  ? 'border-[#0a1a38] bg-[#0a1a38] text-white'
+                  : 'border-[#c3d2ea] bg-white text-[#4b5e80] hover:border-[#0a1a38] hover:text-[#0a1a38]'
               }`}
             >
-              <GitCompare className="h-3 w-3" />
               複数論文比較
             </button>
 
             <button
               type="button"
               onClick={onToggleUncertainty}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              aria-pressed={onlyUncertainty}
+              className={`rounded-lg border px-3 py-1.5 text-[11.5px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7be0] ${
                 onlyUncertainty
-                  ? 'border-[#4F46E5]/40 bg-[#EEF0FF] text-[#3730A3]'
-                  : 'border-[#DDD6C7] bg-white/90 text-[#4B5563] hover:border-[#BDB5A4] hover:text-[#12161D]'
+                  ? 'border-[#0a1a38] bg-[#0a1a38] text-white'
+                  : 'border-[#c3d2ea] bg-white text-[#4b5e80] hover:border-[#0a1a38] hover:text-[#0a1a38]'
               }`}
             >
-              <Layers className="h-3 w-3" />
               信頼区間あり
             </button>
 
             <button
               type="button"
               onClick={onToggleRetrospective}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+              aria-pressed={onlyRetrospective}
+              className={`rounded-lg border px-3 py-1.5 text-[11.5px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7be0] ${
                 onlyRetrospective
-                  ? 'border-[#B45309]/45 bg-[#FDF4E7] text-[#92400E]'
-                  : 'border-[#DDD6C7] bg-white/90 text-[#4B5563] hover:border-[#BDB5A4] hover:text-[#12161D]'
+                  ? 'border-[#0a1a38] bg-[#0a1a38] text-white'
+                  : 'border-[#c3d2ea] bg-white text-[#4b5e80] hover:border-[#0a1a38] hover:text-[#0a1a38]'
               }`}
             >
-              <History className="h-3 w-3" />
               過去予測の答え合わせ
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleSurveySelected}
+              aria-pressed={onlySurveySelected}
+              className={`rounded-lg border px-3 py-1.5 text-[11.5px] font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7be0] ${
+                onlySurveySelected
+                  ? 'border-[#0a1a38] bg-[#0a1a38] text-white'
+                  : 'border-[#c3d2ea] bg-white text-[#4b5e80] hover:border-[#0a1a38] hover:text-[#0a1a38]'
+              }`}
+            >
+              6ペルソナ調査から追加
+              {surveyCount > 0 && (
+                <span
+                  className={`font-tabular ml-1 text-[10.5px] ${
+                    onlySurveySelected ? 'text-[#c3d2ea]' : 'text-[#6f87ad]'
+                  }`}
+                >
+                  {surveyCount}
+                </span>
+              )}
             </button>
 
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={onResetFilters}
-                className="ml-1 inline-flex items-center gap-1 text-[11px] font-medium text-[#78716C] underline decoration-[#C9C1B0] underline-offset-2 transition-colors hover:text-[#12161D]"
+                className="ml-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-[#4b5e80] transition-colors hover:text-[#0a1a38]"
               >
                 条件をリセット
               </button>
@@ -208,57 +216,52 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           </div>
 
           <div className="flex items-center gap-2.5">
-            <span className="hidden font-tabular text-[11px] text-[#78716C] sm:inline-block">
-              表示中 <strong className="font-semibold text-[#12161D]">{totalFiltered}</strong> 件
+            <span className="hidden font-tabular text-xs text-[#6f87ad] sm:inline-block">
+              表示中
+              <strong className="ml-0.5 font-semibold text-[#0a1a38]">{totalFiltered}</strong>
+              件
             </span>
 
             {/* Sort Select */}
-            <div className="relative inline-flex items-center">
-              <ArrowDownWideNarrow className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#8C8577]" />
-              <select
-                value={sortMode}
-                onChange={(e) => onSortChange(e.target.value as SortMode)}
-                aria-label="並び替え"
-                className="rounded-lg border border-[#DDD6C7] bg-white py-1 pr-7 pl-7 text-xs font-medium text-[#12161D] transition-colors focus:border-[#12161D] focus:outline-none"
-              >
-                <option value="featured">注目順（デフォルト）</option>
-                <option value="horizon_desc">予測ホライズンが遠い順</option>
-                <option value="papers_desc">引用論文数が多い順</option>
-                <option value="newest_paper">最新論文順</option>
-              </select>
-            </div>
+            <select
+              value={sortMode}
+              onChange={(e) => onSortChange(e.target.value as SortMode)}
+              aria-label="並び替え"
+              className="rounded-lg border border-[#c3d2ea] bg-white px-3 py-1.5 text-xs font-medium text-[#0a1a38] transition-colors focus:border-[#3d7be0] focus:ring-2 focus:ring-[#3d7be0]/25 focus:outline-none"
+            >
+              <option value="featured">注目順</option>
+              <option value="horizon_desc">予測年が遠い順</option>
+              <option value="papers_desc">引用論文数が多い順</option>
+              <option value="newest_paper">最新論文順</option>
+            </select>
 
             {/* View Switcher */}
             <div
-              className="inline-flex rounded-lg border border-[#DDD6C7] bg-white p-0.5"
+              className="inline-flex rounded-lg border border-[#c3d2ea] bg-white p-0.5"
               role="group"
               aria-label="表示形式切替"
             >
               <button
                 type="button"
                 onClick={() => onViewModeChange('grid')}
-                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
                   viewMode === 'grid'
-                    ? 'bg-[#12161D] text-white'
-                    : 'text-[#6B7280] hover:text-[#12161D]'
+                    ? 'bg-[#0a1a38] text-white'
+                    : 'text-[#4b5e80] hover:text-[#0a1a38]'
                 }`}
-                title="ギャラリー一覧"
               >
-                <LayoutGrid className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">ギャラリー</span>
+                ギャラリー
               </button>
               <button
                 type="button"
                 onClick={() => onViewModeChange('timeline')}
-                className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors ${
                   viewMode === 'timeline'
-                    ? 'bg-[#12161D] text-white'
-                    : 'text-[#6B7280] hover:text-[#12161D]'
+                    ? 'bg-[#0a1a38] text-white'
+                    : 'text-[#4b5e80] hover:text-[#0a1a38]'
                 }`}
-                title="比較タイムライン"
               >
-                <TableProperties className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">比較タイムライン</span>
+                タイムライン
               </button>
             </div>
           </div>

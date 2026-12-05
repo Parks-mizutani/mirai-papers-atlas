@@ -1,0 +1,254 @@
+[
+  {
+    "id": "life-expectancy-and-healthy-lifespan-2050",
+    "category": "demographics",
+    "categoryLabel": "人口・医療",
+    "title": "世界の平均寿命と健康寿命の推移予測と21世紀の寿命限界論争(1990–2050)",
+    "subtitle": "GBD 2021による2050年予測とOlshanskyら(2024)の寿命延伸鈍化論",
+    "unit": "歳",
+    "yAxisLabel": "平均余命（歳）",
+    "logScale": false,
+    "forecastStartYear": 2022,
+    "horizonYear": 2050,
+    "headlineStat": {
+      "year": 2050,
+      "valueText": "平均寿命78.2歳 / 健康寿命66.8歳",
+      "deltaText": "2022年比 平均寿命+4.6年・健康寿命+3.1年（不健康期間11.4年）"
+    },
+    "tags": ["アンケート選出", "複数論文比較", "信頼区間あり"],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "GBD 2021予測共同研究（The Lancet, 2024）によると、世界の出生時平均寿命は2022年の73.6歳（95%UI: 72.7–74.4）から2050年には78.2歳（75.2–80.3）へ延伸する。一方で健康寿命（HALE）は同期間に63.7歳から66.8歳（男女平均）への上昇にとどまり、平均寿命との差である不健康期間は2050年に11年超へ拡大する見通しとなる。",
+    "divergenceNote": "GBD 2021と国連WPP 2024（2050年77.2歳）はいずれも低・中所得国の感染症死亡減少による世界平均の収斂を見込む。対照的にOlshanskyら（Nature Aging, 2024）は日本を含む長寿上位10地域（1990–2019年）の統計から、1990年以降の平均寿命の伸びが平均約6.5年に鈍化していると報告し、老化そのものを遅らせる介入なしに100歳到達率は女性15%・男性5%を超えにくいと結論づけた。",
+    "assumptions": [
+      "GBD 2021基準シナリオでは感染症・母子・栄養疾患（CMNN）の死亡率低下が続き、サブサハラアフリカなど低寿命地域で最大の延伸が生じる。",
+      "疾病構造の転換に伴い世界全体の障害調整生存年（DALYs）に占める障害生存年（YLDs）の割合は2022年の33.8%から2050年の41.1%へ上昇し、非感染性疾患（NCDs）が主流となる。",
+      "長寿先端国の日本（GBD 2021推計で2022年85.2歳→2050年86.7歳）では死亡率が極限まで圧縮され、従来の医療進歩による伸び幅は限定的となる。"
+    ],
+    "caveat": "世界平均寿命の実績値（1990–2021年）はGBD 2021実績推計、2022–2050年予測はGBD 2021 Forecasting Collaborators（2024）The Lancet本文記載の男女計公表値（73.6 [72.7–74.4]→78.2 [75.2–80.3]；一部広報資料では78.1年と表記）に基づく。世界HALE（63.7→66.8歳；広報資料では64.8→67.4歳）および日本の2022–2050年推移（85.2→86.7歳）は同論文Table 1の男女別公表値の算術平均であり、1990–2019年の日本実績は厚生労働省簡易生命表を参照した。2040年の値は2030年と2050年の間の滑らかな補間値である。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Burden of disease scenarios for 204 countries and territories, 2022–2050: a forecasting analysis for the Global Burden of Disease Study 2021",
+        "authors": "GBD 2021 Forecasting Collaborators",
+        "year": 2024,
+        "venue": "The Lancet",
+        "peerReviewed": true,
+        "doi": "10.1016/S0140-6736(24)00685-8",
+        "url": "https://doi.org/10.1016/S0140-6736(24)00685-8",
+        "methodTag": "死因別混合効果・ARIMA予測",
+        "keyAssumption": "社会人口指標（SDI）と359疾病のリスク要因推移から204か国・地域の死因別死亡率と障害生存年（YLDs）を2050年まで統合推計。"
+      },
+      {
+        "id": "p2",
+        "title": "Implausibility of radical life extension in humans in the twenty-first century",
+        "authors": "Olshansky SJ, Willcox BJ, Demetrius L, Beltrán-Sánchez H",
+        "year": 2024,
+        "venue": "Nature Aging",
+        "peerReviewed": true,
+        "doi": "10.1038/s43587-024-00702-3",
+        "url": "https://doi.org/10.1038/s43587-024-00702-3",
+        "methodTag": "長寿上位国生命表の動向解析",
+        "keyAssumption": "日本など長寿上位10地域の1990–2019年生命表を解析し、死亡圧縮と寿命格差縮小により21世紀の急激な寿命延長は生じにくいと仮定。"
+      },
+      {
+        "id": "p3",
+        "title": "World Population Prospects 2024: Summary of Results",
+        "authors": "United Nations Department of Economic and Social Affairs (UN DESA), Population Division",
+        "year": 2024,
+        "venue": "United Nations",
+        "peerReviewed": false,
+        "doi": "10.18356/9789211065138",
+        "url": "https://population.un.org/wpp/",
+        "methodTag": "ベイズ階層・確率的生命表予測",
+        "keyAssumption": "237の国・地域の歴史的死亡データに基づくベイズ階層モデルで世界平均寿命の2050年中位推計（77.2歳）を算出。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "世界平均寿命（実績1990–2022）",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 1990, "value": 65.0 },
+          { "year": 2000, "value": 67.2 },
+          { "year": 2010, "value": 70.6 },
+          { "year": 2019, "value": 73.4 },
+          { "year": 2021, "value": 71.7 },
+          { "year": 2022, "value": 73.6 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "GBD 2021世界平均寿命予測（95%UI）",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2022, "value": 73.6, "low": 72.7, "high": 74.4 },
+          { "year": 2030, "value": 75.8, "low": 74.5, "high": 76.9 },
+          { "year": 2040, "value": 77.0, "low": 74.9, "high": 78.6 },
+          { "year": 2050, "value": 78.2, "low": 75.2, "high": 80.3 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "GBD 2021世界健康寿命HALE（95%UI）",
+        "paperId": "p1",
+        "kind": "pessimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2022, "value": 63.7, "low": 60.8, "high": 66.3 },
+          { "year": 2030, "value": 65.3, "low": 62.2, "high": 68.1 },
+          { "year": 2040, "value": 66.1, "low": 62.6, "high": 69.3 },
+          { "year": 2050, "value": 66.8, "low": 63.0, "high": 70.5 }
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "国連WPP 2024世界平均寿命（中位推計）",
+        "paperId": "p3",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2022, "value": 73.0 },
+          { "year": 2024, "value": 73.3 },
+          { "year": 2030, "value": 74.4 },
+          { "year": 2040, "value": 75.8 },
+          { "year": 2050, "value": 77.2 }
+        ]
+      },
+      {
+        "id": "s5",
+        "label": "日本の平均寿命推移と延伸鈍化（1990–2050）",
+        "paperId": "p2",
+        "kind": "optimistic",
+        "dashed": false,
+        "points": [
+          { "year": 1990, "value": 78.8 },
+          { "year": 2000, "value": 81.1 },
+          { "year": 2010, "value": 82.8 },
+          { "year": 2019, "value": 84.4 },
+          { "year": 2022, "value": 85.2 },
+          { "year": 2030, "value": 86.0 },
+          { "year": 2040, "value": 86.4 },
+          { "year": 2050, "value": 86.7 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "japan-aging-dependency-ratio-2070",
+    "category": "demographics",
+    "categoryLabel": "人口・医療",
+    "title": "日本の現役世代1人あたりで支える高齢者構造の推移予測(2000–2070)",
+    "subtitle": "国立社会保障・人口問題研究所(2023)令和5年推計と国連WPP 2024・IHME(2020)の比較",
+    "unit": "人(現役世代/高齢者1人)",
+    "yAxisLabel": "高齢者1人を支える現役世代（人）",
+    "logScale": false,
+    "forecastStartYear": 2020,
+    "horizonYear": 2070,
+    "headlineStat": {
+      "year": 2070,
+      "valueText": "1.35人（低位1.21–高位1.50人）",
+      "deltaText": "2000年3.91人・2020年2.08人から縮小"
+    },
+    "tags": ["アンケート選出", "複数論文比較", "信頼区間あり"],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "国立社会保障・人口問題研究所の『日本の将来推計人口（令和5年推計）』によると、高齢者（65歳以上）1人を支える生産年齢人口（15–64歳）の比率は2000年の3.91人から2020年に2.08人へ低下し、2070年（出生中位）には1.35人まで縮小する。65歳以上人口は2043年の3,953万人で頭打ちになるものの、生産年齢人口が2020年比で約4割減の4,535万人へ縮むため支え手比率の低下が続く。",
+    "divergenceNote": "社人研（令和5年推計）は出生中位（長期TFR 1.36）で2070年の比率が1.35人まで低下し続けると見込む一方、国連WPP 2024は2050年に1.36人で底を打った後、2070年に1.42人へわずかに持ち直す軌道を示す。IHME（Vollset et al., 2020）は教育・避妊要因から日本の総人口が2017–2100年に半減超（約1.28億人→約6,000万人）すると推計しており、社会保障制度への圧力はさらに強いと評価している。",
+    "assumptions": [
+      "社人研の出生中位（死亡中位）推計では長期的な合計特殊出生率1.36、平均寿命は2070年に男性85.89歳・女性91.94歳を想定している。",
+      "出生率仮定による分岐として、2035年以降の出生動向が低位（TFR 1.13）なら2070年の生産年齢人口は4,087万人（比率1.21人）、高位（TFR 1.64）なら5,067万人（同1.50人）となる。",
+      "年齢区分の定義は国際比較可能な標準基準を採用し、15–64歳を現役世代（生産年齢人口）、65歳以上を高齢者として潜在的扶養比率（100÷老年人口指数）を算出している。"
+    ],
+    "caveat": "社人研（令和5年推計）の2000–2020年実績および2030–2070年出生中位値は、公表された年齢3区分人口（2000年: 8,622万/2,204万、2010年: 8,173万/2,948万、2020年: 7,509万/3,603万、2030年: 7,075万/3,700万、2040年: 6,213万/3,928万）と老年人口指数（2020年47.98、2030年52.24、2040年63.23、2050年70.17、2060年71.75、2070年74.25）の逆数から算出した。2070年の低位（1.21人）と高位（1.50人）は各仮定の2070年生産年齢人口（4,087万人・5,067万人）と65歳以上人口（3,367万人）に基づく公表値であり、2040–2060年の低位・高位幅は2035年分岐から2070年値へ向けて線形補間した。国連WPP 2024の2020・2024・2050・2070年値も公表された老年人口指数（48.2、50.7、73.8、70.4）の逆数である。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "日本の将来推計人口（令和5年推計）",
+        "authors": "国立社会保障・人口問題研究所（IPSS）",
+        "year": 2023,
+        "venue": "国立社会保障・人口問題研究所",
+        "peerReviewed": false,
+        "url": "https://www.ipss.go.jp/pp-zenkoku/j/zenkoku2023/pp-zenkoku2023.asp",
+        "methodTag": "コーホート要因法・公式推計",
+        "keyAssumption": "2020年国勢調査確定数を基準に、出生中位（TFR 1.36）・低位（1.13）・高位（1.64）の3仮定と死亡中位仮定で2070年まで推計。"
+      },
+      {
+        "id": "p2",
+        "title": "World Population Prospects 2024: Summary of Results",
+        "authors": "United Nations Department of Economic and Social Affairs (UN DESA), Population Division",
+        "year": 2024,
+        "venue": "United Nations",
+        "peerReviewed": false,
+        "doi": "10.18356/9789211065138",
+        "url": "https://population.un.org/wpp/",
+        "methodTag": "ベイズ階層・確率的人口予測",
+        "keyAssumption": "日本の将来出生率・死亡率・国際移動を国際統一モデルで推計し、2050年に老年人口指数73.8、2070年に70.4を見込む。"
+      },
+      {
+        "id": "p3",
+        "title": "Fertility, mortality, migration, and population scenarios for 195 countries and territories from 2017 to 2100: a forecasting analysis for the Global Burden of Disease Study",
+        "authors": "Vollset SE, Goren E, Yuan CW, et al.",
+        "year": 2020,
+        "venue": "The Lancet",
+        "peerReviewed": true,
+        "doi": "10.1016/S0140-6736(20)30677-2",
+        "url": "https://doi.org/10.1016/S0140-6736(20)30677-2",
+        "methodTag": "教育・避妊組込人口モデル",
+        "keyAssumption": "教育到達水準と避妊普及を織り込み、日本の総人口が2017年ピーク約1.28億人から2100年に約6,000万人（50%超減）へ縮小すると予測。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s1",
+        "label": "実績値（国勢調査2000–2020）",
+        "paperId": "p1",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 2000, "value": 3.91 },
+          { "year": 2010, "value": 2.77 },
+          { "year": 2020, "value": 2.08 }
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "社人研 令和5年推計（出生中位・低位〜高位幅）",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2020, "value": 2.08, "low": 2.08, "high": 2.08 },
+          { "year": 2030, "value": 1.91, "low": 1.91, "high": 1.91 },
+          { "year": 2040, "value": 1.58, "low": 1.55, "high": 1.61 },
+          { "year": 2050, "value": 1.43, "low": 1.36, "high": 1.49 },
+          { "year": 2060, "value": 1.39, "low": 1.29, "high": 1.49 },
+          { "year": 2070, "value": 1.35, "low": 1.21, "high": 1.50 }
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "国連WPP 2024（中位推計）",
+        "paperId": "p2",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2020, "value": 2.07 },
+          { "year": 2024, "value": 1.97 },
+          { "year": 2030, "value": 1.84 },
+          { "year": 2040, "value": 1.54 },
+          { "year": 2050, "value": 1.36 },
+          { "year": 2060, "value": 1.39 },
+          { "year": 2070, "value": 1.42 }
+        ]
+      }
+    ]
+  }
+]

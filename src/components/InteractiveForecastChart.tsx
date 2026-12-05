@@ -1,5 +1,5 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Eye, EyeOff, Layers, Scale } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import type { ForecastIndicator } from '../types/forecast';
 import {
   buildLinePath,
@@ -22,7 +22,6 @@ interface InteractiveForecastChartProps {
 }
 
 export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> = ({ indicator }) => {
-  const uid = useId().replace(/:/g, '');
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [containerWidth, setContainerWidth] = useState<number>(720);
 
@@ -78,10 +77,10 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
     [visibleSeries, indicator.series, effectiveRequestedLog, showBands, containerWidth],
   );
 
-  const chartHeight = containerWidth < 520 ? 292 : 364;
+  const chartHeight = containerWidth < 520 ? 296 : 368;
   const pad = {
-    top: 34,
-    right: 26,
+    top: 36,
+    right: 24,
     bottom: 42,
     left: containerWidth < 520 ? 52 : 66,
   };
@@ -94,7 +93,7 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
 
   // Deduplicate / space out X ticks so labels never collide even on narrow viewports
   const safeXTicks = useMemo(() => {
-    const minGapPx = containerWidth < 520 ? 48 : 44;
+    const minGapPx = containerWidth < 520 ? 48 : 46;
     const kept: number[] = [];
     let lastX = -Infinity;
     for (const yr of bounds.xTicks) {
@@ -172,7 +171,6 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
     const nonHist = visibleSeries.filter((s) => s.kind !== 'historical');
     const hist = visibleSeries.filter((s) => s.kind === 'historical');
     const base = [...nonHist, ...hist];
-    // Bring hovered legend series to top of z-order
     if (hoveredSeriesId) {
       const others = base.filter((s) => s.id !== hoveredSeriesId);
       const focused = base.filter((s) => s.id === hoveredSeriesId);
@@ -192,26 +190,25 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
   const zeroY = crossesZero ? mapY(0) : null;
 
   const hoverX = hoveredYear !== null ? mapX(hoveredYear) : null;
-  const tooltipWidth = containerWidth < 520 ? 252 : 292;
+  const tooltipWidth = containerWidth < 520 ? 256 : 296;
   const tooltipOnLeft = hoverX !== null && hoverX > pad.left + plotW * 0.54;
 
-  const hatchId = `detail-hatch-${uid}`;
-  const dividerPillText = indicator.hasRetrospective
-    ? `${indicator.forecastStartYear}年〜 検証・将来予測`
-    : `${indicator.forecastStartYear}年〜 将来予測ゾーン`;
-  const dividerPillWidth = indicator.hasRetrospective ? 136 : 138;
-  const dividerPillX = Math.min(
-    pad.left + plotW - dividerPillWidth,
-    Math.max(pad.left, forecastX - dividerPillWidth / 2),
+  const dividerLabelText = indicator.hasRetrospective
+    ? `${indicator.forecastStartYear}年〜検証・予測`
+    : `${indicator.forecastStartYear}年〜将来予測`;
+  const dividerLabelWidth = 128;
+  const dividerLabelX = Math.min(
+    pad.left + plotW - dividerLabelWidth,
+    Math.max(pad.left, forecastX - dividerLabelWidth / 2),
   );
 
   return (
-    <div className="rounded-xl border border-[#E4DFD3] bg-white p-4 shadow-[0_6px_22px_-16px_rgba(18,22,29,0.16)] sm:p-5">
+    <div className="rounded-2xl border border-[#c3d2ea] bg-white p-5 sm:p-6">
       {/* Chart Controls Bar */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 border-b border-[#EFECE3] pb-3.5">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#dce6f4] pb-4">
         <div className="flex flex-wrap items-baseline gap-1.5 text-xs">
-          <span className="font-semibold text-[#12161D]">{indicator.yAxisLabel}</span>
-          <span className="font-tabular text-[11px] text-[#78716C]">({indicator.unit})</span>
+          <span className="font-semibold text-[#0a1a38]">{indicator.yAxisLabel}</span>
+          <span className="font-tabular text-[11px] text-[#6f87ad]">({indicator.unit})</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -219,29 +216,29 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
             <button
               type="button"
               onClick={() => setShowBands((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+              aria-pressed={showBands}
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7be0] ${
                 showBands
-                  ? 'border-[#1D4ED8]/35 bg-[#EDF3FE] text-[#1E40AF]'
-                  : 'border-[#DDD6C7] bg-white text-[#6B7280] hover:border-[#BDB5A4] hover:text-[#12161D]'
+                  ? 'border-[#0a1a38] bg-[#0a1a38] text-white'
+                  : 'border-[#c3d2ea] bg-white text-[#4b5e80] hover:border-[#0a1a38] hover:text-[#0a1a38]'
               }`}
             >
-              <Layers className="h-3.5 w-3.5" />
               不確実性バンド
             </button>
           )}
 
           <div
-            className="inline-flex rounded-md border border-[#DDD6C7] bg-[#F6F4EE] p-0.5 text-xs"
+            className="inline-flex rounded-lg border border-[#c3d2ea] bg-[#f2f6fc] p-0.5 text-xs"
             role="group"
             aria-label="Y軸スケール切替"
           >
             <button
               type="button"
               onClick={() => setUseLogScale(false)}
-              className={`rounded px-2.5 py-0.5 font-medium transition-colors ${
+              className={`rounded-md px-3 py-1 font-semibold transition-colors ${
                 !bounds.effectiveLogScale
-                  ? 'bg-white text-[#12161D] shadow-2xs'
-                  : 'text-[#6B7280] hover:text-[#12161D]'
+                  ? 'bg-white text-[#0a1a38]'
+                  : 'text-[#4b5e80] hover:text-[#0a1a38]'
               }`}
             >
               線形
@@ -255,15 +252,14 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                   ? '対数スケールに切り替え'
                   : '0以下の値を含むため対数スケールは使用できません'
               }
-              className={`inline-flex items-center gap-1 rounded px-2.5 py-0.5 font-medium transition-colors ${
+              className={`rounded-md px-3 py-1 font-semibold transition-colors ${
                 bounds.effectiveLogScale
-                  ? 'bg-white text-[#12161D] shadow-2xs'
+                  ? 'bg-white text-[#0a1a38]'
                   : logAllowed
-                    ? 'text-[#6B7280] hover:text-[#12161D]'
-                    : 'cursor-not-allowed text-[#C9C1B0]'
+                    ? 'text-[#4b5e80] hover:text-[#0a1a38]'
+                    : 'cursor-not-allowed text-[#c3d2ea]'
               }`}
             >
-              <Scale className="h-3 w-3" />
               対数
             </button>
           </div>
@@ -285,58 +281,37 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
           }}
           onTouchEnd={() => setHoveredYear(null)}
           role="img"
-          aria-label={`${indicator.title} のインタラクティブ予測グラフ`}
+          aria-label={`${indicator.title}のインタラクティブ予測グラフ`}
         >
-          <defs>
-            <pattern
-              id={hatchId}
-              width="7"
-              height="7"
-              patternUnits="userSpaceOnUse"
-              patternTransform="rotate(45)"
-            >
-              <line x1="0" y1="0" x2="0" y2="7" stroke="#12161D" strokeOpacity="0.04" strokeWidth="1" />
-            </pattern>
-          </defs>
-
-          {/* Forecast area subtle shading + archival hatch */}
+          {/* Forecast region subtle flat tint */}
           {showForecastDivider && (
-            <g>
-              <rect
-                x={forecastX}
-                y={pad.top}
-                width={forecastRegionW}
-                height={plotH}
-                fill={indicator.hasRetrospective ? '#FEF9EE' : '#F4F7FC'}
-              />
-              <rect
-                x={forecastX}
-                y={pad.top}
-                width={forecastRegionW}
-                height={plotH}
-                fill={`url(#${hatchId})`}
-              />
-            </g>
+            <rect
+              x={forecastX}
+              y={pad.top}
+              width={forecastRegionW}
+              height={plotH}
+              fill="#f2f6fc"
+            />
           )}
 
-          {/* Subtle retrospective badge on historical validation region when space permits */}
+          {/* Subtle retrospective label on historical validation region when space permits */}
           {indicator.hasRetrospective && showForecastDivider && historicalRegionW >= 150 && (
             <g className="pointer-events-none">
               <rect
                 x={pad.left + 8}
                 y={pad.top + 8}
-                width={118}
-                height={19}
-                rx={4}
-                fill="#FDF4E7"
-                stroke="#E9CA96"
-                strokeWidth={0.75}
+                width={116}
+                height={20}
+                rx={6}
+                fill="#ffffff"
+                stroke="#c3d2ea"
+                strokeWidth={0.9}
               />
               <text
-                x={pad.left + 67}
-                y={pad.top + 21}
+                x={pad.left + 66}
+                y={pad.top + 21.5}
                 textAnchor="middle"
-                className="fill-[#92400E] text-[9.5px] font-semibold"
+                className="fill-[#4b5e80] text-[10px] font-semibold"
               >
                 過去予測の検証期間
               </text>
@@ -354,7 +329,7 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                   x2={pad.left + plotW}
                   y1={y}
                   y2={y}
-                  stroke={idx === 0 ? '#D2CBB9' : '#EAE5D9'}
+                  stroke={idx === 0 ? '#c3d2ea' : '#dce6f4'}
                   strokeWidth={1}
                   strokeDasharray={idx === 0 ? undefined : '3 3'}
                 />
@@ -362,7 +337,7 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                   x={pad.left - 10}
                   y={y + 4}
                   textAnchor="end"
-                  className="fill-[#78716C] font-tabular text-[11px]"
+                  className="fill-[#6f87ad] font-tabular text-[11px]"
                 >
                   {formatAxisNumber(tick, bounds.effectiveLogScale)}
                 </text>
@@ -377,8 +352,8 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
               x2={pad.left + plotW}
               y1={zeroY}
               y2={zeroY}
-              stroke="#57534E"
-              strokeWidth={1.15}
+              stroke="#4b5e80"
+              strokeWidth={1.1}
             />
           )}
 
@@ -388,7 +363,7 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
             x2={pad.left + plotW}
             y1={pad.top + plotH}
             y2={pad.top + plotH}
-            stroke="#C9C1B0"
+            stroke="#c3d2ea"
             strokeWidth={1}
           />
           {safeXTicks.map((yr) => {
@@ -400,14 +375,14 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                   x2={x}
                   y1={pad.top + plotH}
                   y2={pad.top + plotH + 5}
-                  stroke="#9E9583"
+                  stroke="#c3d2ea"
                   strokeWidth={1}
                 />
                 <text
                   x={x}
                   y={pad.top + plotH + 20}
                   textAnchor="middle"
-                  className="fill-[#57534E] font-tabular text-[11px]"
+                  className="fill-[#4b5e80] font-tabular text-[11px]"
                 >
                   {yr}
                 </text>
@@ -415,7 +390,7 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
             );
           })}
 
-          {/* Forecast start marker line + pill badge */}
+          {/* Forecast start vertical divider + restrained rectangular label */}
           {showForecastDivider && (
             <g>
               <line
@@ -423,29 +398,27 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                 x2={forecastX}
                 y1={pad.top - 5}
                 y2={pad.top + plotH}
-                stroke="#64748B"
-                strokeWidth={1.2}
+                stroke="#6f87ad"
+                strokeWidth={1.15}
                 strokeDasharray="4 4"
               />
               <rect
-                x={dividerPillX}
-                y={pad.top - 26}
-                width={dividerPillWidth}
-                height={19}
-                rx={9.5}
-                fill={indicator.hasRetrospective ? '#FDF4E7' : '#FAF8F3'}
-                stroke={indicator.hasRetrospective ? '#DFC79C' : '#D2CBB9'}
+                x={dividerLabelX}
+                y={pad.top - 27}
+                width={dividerLabelWidth}
+                height={20}
+                rx={6}
+                fill="#f2f6fc"
+                stroke="#c3d2ea"
                 strokeWidth={0.9}
               />
               <text
-                x={dividerPillX + dividerPillWidth / 2}
-                y={pad.top - 13}
+                x={dividerLabelX + dividerLabelWidth / 2}
+                y={pad.top - 13.5}
                 textAnchor="middle"
-                className={`text-[10px] font-semibold ${
-                  indicator.hasRetrospective ? 'fill-[#92400E]' : 'fill-[#12161D]'
-                }`}
+                className="fill-[#0a1a38] text-[10px] font-semibold"
               >
-                {dividerPillText}
+                {dividerLabelText}
               </text>
             </g>
           )}
@@ -468,7 +441,7 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                   key={`band-${s.id}`}
                   d={bandPath}
                   fill={color}
-                  fillOpacity={isDimmed ? 0.04 : hoveredSeriesId === s.id ? 0.2 : 0.14}
+                  fillOpacity={isDimmed ? 0.04 : hoveredSeriesId === s.id ? 0.19 : 0.13}
                   stroke="none"
                   className="transition-opacity duration-150"
                 />
@@ -514,7 +487,7 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                       cx={mapX(pt.year)}
                       cy={mapY(pt.value)}
                       r={isFocused ? 3.2 : 2.5}
-                      fill="#FFFFFF"
+                      fill="#ffffff"
                       stroke={color}
                       strokeWidth={1.7}
                     />
@@ -531,10 +504,10 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                 x2={hoverX}
                 y1={pad.top}
                 y2={pad.top + plotH}
-                stroke="#12161D"
+                stroke="#0a1a38"
                 strokeWidth={1}
-                strokeOpacity={0.5}
-                strokeDasharray="2 2"
+                strokeOpacity={0.55}
+                strokeDasharray="2.5 2.5"
               />
               {hoveredPoints.map((pt) => {
                 const color = resolveSeriesColor(pt.series);
@@ -542,13 +515,13 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                 if (!Number.isFinite(cy)) return null;
                 return (
                   <g key={`hover-dot-${pt.series.id}`}>
-                    <circle cx={hoverX} cy={cy} r={7} fill={color} fillOpacity={0.2} />
+                    <circle cx={hoverX} cy={cy} r={7} fill={color} fillOpacity={0.18} />
                     <circle
                       cx={hoverX}
                       cy={cy}
                       r={4}
-                      fill={pt.interpolated ? '#FFFFFF' : color}
-                      stroke="#FFFFFF"
+                      fill={pt.interpolated ? '#ffffff' : color}
+                      stroke="#ffffff"
                       strokeWidth={1.5}
                     />
                     <circle
@@ -566,10 +539,10 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
           )}
         </svg>
 
-        {/* Dark-Ink Editorial Floating Tooltip Card */}
+        {/* Solid AIDB Navy Floating Tooltip */}
         {hoveredYear !== null && hoverX !== null && hoveredPoints.length > 0 && (
           <div
-            className="pointer-events-none absolute top-7 z-20 rounded-xl border border-white/12 bg-[#12161D]/96 p-3.5 text-[#F6F4EE] shadow-[0_18px_40px_-12px_rgba(18,22,29,0.55)] backdrop-blur-sm"
+            className="pointer-events-none absolute top-7 z-20 rounded-xl border border-[#16315e] bg-[#0a1a38] p-3.5 text-white"
             style={{
               width: `${tooltipWidth}px`,
               left: tooltipOnLeft
@@ -577,20 +550,14 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                 : `${Math.min(containerWidth - tooltipWidth - 8, hoverX + 14)}px`,
             }}
           >
-            <div className="mb-2.5 flex items-center justify-between border-b border-white/12 pb-2">
+            <div className="mb-2.5 flex items-center justify-between border-b border-[#16315e] pb-2">
               <span className="font-tabular text-sm font-bold text-white">
                 {hoveredYear}年
               </span>
-              <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                  hoveredYear < indicator.forecastStartYear
-                    ? 'bg-white/12 text-[#E5E7EB]'
-                    : 'bg-[#3B82F6]/25 text-[#93C5FD]'
-                }`}
-              >
+              <span className="rounded-md bg-[#16315e] px-2 py-0.5 text-[10px] font-semibold text-[#c3d2ea]">
                 {hoveredYear < indicator.forecastStartYear
                   ? indicator.hasRetrospective
-                    ? '実績・過去予測検証'
+                    ? '実績と過去予測の検証'
                     : '観測実績'
                   : '将来予測'}
               </span>
@@ -604,24 +571,25 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                   <div key={`tt-${pt.series.id}`} className="flex items-start justify-between gap-2.5">
                     <div className="flex min-w-0 items-center gap-2 pt-0.5">
                       <span
-                        className="h-2 w-2 shrink-0 rounded-full ring-1 ring-white/25"
+                        className="inline-block h-0 w-3.5 shrink-0"
                         style={{
-                          backgroundColor: dashed ? 'transparent' : color,
-                          border: dashed ? `2px solid ${color}` : undefined,
+                          borderTop: `2.2px ${dashed ? 'dashed' : 'solid'} ${
+                            pt.series.kind === 'historical' ? '#ffffff' : color
+                          }`,
                         }}
                       />
-                      <span className="truncate text-[11px] leading-snug text-[#D6D3CD]">
+                      <span className="truncate text-[11px] leading-snug text-[#dce6f4]">
                         {pt.series.label}
                       </span>
                     </div>
                     <div className="shrink-0 text-right">
                       <div className="font-tabular text-xs font-bold text-white">
                         {formatTooltipValue(pt.value)}
-                        <span className="ml-0.5 text-[10px] font-normal text-[#A8A29E]">
+                        <span className="ml-0.5 text-[10px] font-normal text-[#c3d2ea]">
                           {indicator.unit}
                         </span>
                         {pt.interpolated && (
-                          <span className="ml-1 text-[9px] font-normal text-[#A8A29E]">
+                          <span className="ml-1 text-[9.5px] font-normal text-[#c3d2ea]">
                             (補間)
                           </span>
                         )}
@@ -629,8 +597,8 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                       {showBands &&
                         typeof pt.low === 'number' &&
                         typeof pt.high === 'number' && (
-                          <div className="font-tabular text-[10px] text-[#A8A29E]">
-                            [{formatTooltipValue(pt.low)} – {formatTooltipValue(pt.high)}]
+                          <div className="font-tabular text-[10px] text-[#c3d2ea]">
+                            [{formatTooltipValue(pt.low)}–{formatTooltipValue(pt.high)}]
                           </div>
                         )}
                     </div>
@@ -642,11 +610,11 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
         )}
       </div>
 
-      {/* Interactive Series Toggle Legend with Solid/Dashed Swatch + Hover Emphasis */}
-      <div className="mt-4 border-t border-[#EFECE3] pt-3.5">
-        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#78716C]">
-          <span>表示系列の切り替え（クリックでON / OFF・ホバーで強調）</span>
-          <span className="font-tabular text-[10.5px]">実線＝実績 / 破線＝予測</span>
+      {/* Interactive Series Toggle Legend */}
+      <div className="mt-5 border-t border-[#dce6f4] pt-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#6f87ad]">
+          <span>表示系列の切り替え（クリックで表示切替、ホバーで強調）</span>
+          <span>実線は実績、破線は予測</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {indicator.series.map((s) => {
@@ -663,12 +631,12 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                   if (!isHidden) setHoveredSeriesId(s.id);
                 }}
                 onMouseLeave={() => setHoveredSeriesId((cur) => (cur === s.id ? null : cur))}
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs transition-all ${
+                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7be0] ${
                   isHidden
-                    ? 'border-[#E4DFD3] bg-[#FAF8F3] text-[#9A9284] line-through decoration-[#C9C1B0] opacity-75 hover:opacity-100'
+                    ? 'border-[#dce6f4] bg-[#f2f6fc] text-[#6f87ad] line-through'
                     : isHovered
-                      ? 'border-[#12161D] bg-[#FAF8F3] text-[#12161D] shadow-2xs'
-                      : 'border-[#DDD6C7] bg-white text-[#12161D] hover:border-[#9E9583]'
+                      ? 'border-[#3d7be0] bg-[#f2f6fc] text-[#0a1a38]'
+                      : 'border-[#c3d2ea] bg-white text-[#0a1a38] hover:border-[#0a1a38]'
                 }`}
               >
                 <svg width="20" height="8" viewBox="0 0 20 8" className="shrink-0" aria-hidden="true">
@@ -677,20 +645,20 @@ export const InteractiveForecastChart: React.FC<InteractiveForecastChartProps> =
                     y1="4"
                     x2="19"
                     y2="4"
-                    stroke={isHidden ? '#C9C1B0' : color}
+                    stroke={isHidden ? '#c3d2ea' : color}
                     strokeWidth="2.4"
                     strokeLinecap="round"
                     strokeDasharray={dashed ? '4 3' : undefined}
                   />
                   {!dashed && (
-                    <circle cx="10" cy="4" r="2.1" fill={isHidden ? '#C9C1B0' : color} />
+                    <circle cx="10" cy="4" r="2.1" fill={isHidden ? '#c3d2ea' : color} />
                   )}
                 </svg>
                 <span className="max-w-[260px] truncate font-medium">{s.label}</span>
                 {isHidden ? (
-                  <EyeOff className="h-3 w-3 shrink-0 text-[#9A9284]" />
+                  <EyeOff className="h-3.5 w-3.5 shrink-0 text-[#6f87ad]" />
                 ) : (
-                  <Eye className="h-3 w-3 shrink-0 text-[#8C8577]" />
+                  <Eye className="h-3.5 w-3.5 shrink-0 text-[#6f87ad]" />
                 )}
               </button>
             );

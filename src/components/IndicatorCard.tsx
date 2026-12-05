@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BookOpen, GitCompare, History, Layers } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { ForecastIndicator } from '../types/forecast';
 import { CATEGORY_MAP } from '../utils/categories';
 import {
@@ -12,23 +12,154 @@ import { SparklineChart } from './SparklineChart';
 function compactSeriesLabel(label: string): string {
   const withoutParens = label.replace(/（.*?）/g, '').replace(/\(.*?\)/g, '').trim();
   const base = withoutParens.length >= 4 ? withoutParens : label;
-  return base.length > 18 ? `${base.slice(0, 17)}…` : base;
+  return base.length > 22 ? `${base.slice(0, 21)}…` : base;
 }
 
 interface IndicatorCardProps {
   indicator: ForecastIndicator;
   onSelect: (indicator: ForecastIndicator) => void;
   index?: number;
+  featured?: boolean;
 }
 
 export const IndicatorCard: React.FC<IndicatorCardProps> = ({
   indicator,
   onSelect,
   index = 0,
+  featured = false,
 }) => {
   const cat = CATEGORY_MAP[indicator.category];
-  const legendSeries = indicator.series.slice(0, 3);
+  const isSurveySelected = indicator.tags.includes('アンケート選出');
+  const legendLimit = featured ? 4 : 3;
+  const legendSeries = indicator.series.slice(0, legendLimit);
   const remainingSeriesCount = Math.max(0, indicator.series.length - legendSeries.length);
+
+  const metaAttributes: string[] = [];
+  if (indicator.hasRetrospective) metaAttributes.push('過去予測検証');
+  if (indicator.hasMultiPaperComparison) metaAttributes.push('複数論文比較');
+  if (indicator.hasUncertaintyBand) metaAttributes.push('信頼区間あり');
+
+  if (featured) {
+    return (
+      <article
+        onClick={() => onSelect(indicator)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelect(indicator);
+          }
+        }}
+        role="button"
+        tabIndex={0}
+        className="animate-card-up group lg:col-span-2 cursor-pointer overflow-hidden rounded-2xl border border-[#c3d2ea] bg-white p-6 transition-colors duration-200 hover:border-[#0a1a38] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7be0] sm:p-8"
+      >
+        <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-9">
+          {/* Left Editorial Column */}
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div>
+              {/* Unboxed Apple Newsroom Typographic Metadata */}
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#4b5e80]">
+                <span className="font-semibold text-[#0a1a38]">
+                  {cat?.label ?? indicator.categoryLabel}
+                </span>
+                <span className="text-[#c3d2ea]" aria-hidden="true">
+                  ·
+                </span>
+                <span className="font-tabular">{indicator.horizonYear}年まで</span>
+                {isSurveySelected && (
+                  <>
+                    <span className="text-[#c3d2ea]" aria-hidden="true">
+                      ·
+                    </span>
+                    <span className="font-semibold text-[#7a5a00]">調査選出</span>
+                  </>
+                )}
+              </div>
+
+              <h3 className="display-heading mt-3 text-[22px] leading-[1.3] font-bold text-[#0a1a38] transition-colors group-hover:text-[#3d7be0] sm:text-[25px]">
+                {indicator.title}
+              </h3>
+
+              <p className="mt-2.5 text-[13.5px] leading-[1.7] text-[#4b5e80]">
+                {indicator.subtitle}
+              </p>
+
+              <p className="mt-3 line-clamp-3 text-[13px] leading-[1.75] text-[#4b5e80]">
+                {indicator.summary}
+              </p>
+
+              {/* Uniform Tinted Readout Surface */}
+              <div className="mt-5 rounded-xl bg-[#f2f6fc] px-4 py-3.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="font-tabular text-[11px] font-semibold text-[#6f87ad]">
+                    {indicator.headlineStat.year}年推計
+                  </span>
+                  <span className="font-tabular text-[16px] font-bold tracking-tight text-[#0a1a38]">
+                    {indicator.headlineStat.valueText}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-[#4b5e80]">
+                  {indicator.headlineStat.deltaText}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#dce6f4] pt-4">
+              <div className="min-w-0 truncate font-tabular text-[11px] text-[#6f87ad]">
+                {indicator.papers
+                  .slice(0, 2)
+                  .map((p) => formatVenueShort(p.venue, p.year))
+                  .join(' · ')}
+                {indicator.papers.length > 2 ? ` +${indicator.papers.length - 2}` : ''}
+              </div>
+
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#0a1a38] transition-colors group-hover:text-[#3d7be0]">
+                <span>詳細と根拠論文を見る</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </div>
+          </div>
+
+          {/* Right Spacious Chart Plate */}
+          <div className="lg:col-span-7">
+            <div className="rounded-xl border border-[#dce6f4] bg-white px-4 pt-3.5 pb-3">
+              <div className="mb-1.5 flex items-center justify-between px-1 text-[11px] text-[#6f87ad]">
+                <span className="truncate font-medium">{indicator.yAxisLabel}</span>
+                <span className="font-tabular shrink-0">{indicator.unit}</span>
+              </div>
+
+              <SparklineChart indicator={indicator} variant="spotlight" />
+
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[#dce6f4] px-1 pt-2.5">
+                {legendSeries.map((s) => {
+                  const color = resolveSeriesColor(s);
+                  const dashed = resolveSeriesDashed(s);
+                  return (
+                    <span
+                      key={s.id}
+                      className="inline-flex max-w-[46%] items-center gap-1.5 text-[11px] text-[#4b5e80]"
+                      title={s.label}
+                    >
+                      <span
+                        className="inline-block h-0 w-3.5 shrink-0"
+                        style={{ borderTop: `2px ${dashed ? 'dashed' : 'solid'} ${color}` }}
+                      />
+                      <span className="truncate">{compactSeriesLabel(s.label)}</span>
+                    </span>
+                  );
+                })}
+                {remainingSeriesCount > 0 && (
+                  <span className="font-tabular text-[10.5px] text-[#6f87ad]">
+                    +{remainingSeriesCount}系列
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article
@@ -41,146 +172,116 @@ export const IndicatorCard: React.FC<IndicatorCardProps> = ({
       }}
       role="button"
       tabIndex={0}
-      style={{ animationDelay: `${Math.min(index * 35, 280)}ms` }}
-      className="animate-card-up group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-[#E4DFD3] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#12161D]/75 hover:shadow-[0_14px_30px_-16px_rgba(18,22,29,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8]/45"
+      style={{ animationDelay: `${Math.min(index * 30, 240)}ms` }}
+      className="animate-card-up group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-[#c3d2ea] bg-white p-6 transition-colors duration-200 hover:border-[#0a1a38] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3d7be0] sm:p-7"
     >
-      {/* Crisp 3px Category Top Accent Bar */}
-      <div
-        className="h-[3px] w-full opacity-60 transition-opacity duration-200 group-hover:opacity-100"
-        style={{ backgroundColor: cat.accentBarHex }}
-      />
-
-      <div className="flex flex-1 flex-col justify-between p-5">
-        <div>
-          {/* Top Meta Row: Category + Horizon + Compact Feature Badges */}
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10.5px] font-semibold ${cat.badgeBg} ${cat.badgeText} ${cat.badgeBorder}`}
-              >
-                <span
-                  className="h-1.5 w-1.5 rounded-full"
-                  style={{ backgroundColor: cat.accentDot }}
-                />
-                {indicator.categoryLabel}
-              </span>
-
-              <span className="inline-flex items-center rounded-full border border-[#E4DFD3] bg-[#FAF8F3] px-2 py-0.5 font-tabular text-[10.5px] font-semibold text-[#57534E]">
-                → {indicator.horizonYear}
-              </span>
-            </div>
-
-            <div className="flex items-center gap-1">
-              {indicator.hasRetrospective && (
-                <span
-                  title="過去論文の予測と実績の答え合わせ"
-                  className="inline-flex items-center gap-0.5 rounded border border-[#F2D3A4] bg-[#FDF4E7] px-1.5 py-0.5 text-[9.5px] font-bold text-[#92400E]"
-                >
-                  <History className="h-2.5 w-2.5" />
-                  検証
+      <div>
+        {/* Clean Unboxed Typographic Metadata Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[#4b5e80]">
+            <span className="font-semibold text-[#0a1a38]">
+              {cat?.label ?? indicator.categoryLabel}
+            </span>
+            <span className="text-[#c3d2ea]" aria-hidden="true">
+              ·
+            </span>
+            <span className="font-tabular">{indicator.horizonYear}年まで</span>
+            {isSurveySelected && (
+              <>
+                <span className="text-[#c3d2ea]" aria-hidden="true">
+                  ·
                 </span>
-              )}
-              {indicator.hasMultiPaperComparison && (
-                <span
-                  title="複数論文モデルの比較"
-                  className="inline-flex items-center gap-0.5 rounded border border-[#BFD3FA] bg-[#EDF3FE] px-1.5 py-0.5 text-[9.5px] font-semibold text-[#1E40AF]"
-                >
-                  <GitCompare className="h-2.5 w-2.5" />
-                  複数論文
-                </span>
-              )}
-              {indicator.hasUncertaintyBand && (
-                <span
-                  title="不確実性・信頼区間バンドあり"
-                  className="inline-flex items-center gap-0.5 rounded border border-[#E4DFD3] bg-[#F6F4EE] px-1.5 py-0.5 text-[9.5px] font-medium text-[#57534E]"
-                >
-                  <Layers className="h-2.5 w-2.5" />
-                  区間
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Title & Subtitle */}
-          <h3 className="font-editorial text-[17px] leading-[1.35] font-bold text-[#12161D] transition-colors group-hover:text-[#1D4ED8]">
-            {indicator.title}
-          </h3>
-          <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-[#6B7280]">
-            {indicator.subtitle}
-          </p>
-
-          {/* Paper-Inset Sparkline Visualization + Compact Legend Strip */}
-          <div className="mt-4 rounded-lg border border-[#ECE7DC] bg-[#FAF8F3] px-2.5 pt-2.5 pb-2 transition-colors group-hover:border-[#DDD6C7]">
-            <SparklineChart indicator={indicator} />
-
-            {/* Compact 2-3 Item Color Legend Strip */}
-            <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[#E8E3D8] px-1 pt-1.5">
-              {legendSeries.map((s) => {
-                const color = resolveSeriesColor(s);
-                const dashed = resolveSeriesDashed(s);
-                return (
-                  <span
-                    key={s.id}
-                    className="inline-flex max-w-[46%] items-center gap-1 text-[10px] text-[#57534E]"
-                    title={s.label}
-                  >
-                    <span
-                      className="inline-block h-0 w-3 shrink-0"
-                      style={{ borderTop: `2px ${dashed ? 'dashed' : 'solid'} ${color}` }}
-                    />
-                    <span className="truncate">{compactSeriesLabel(s.label)}</span>
-                  </span>
-                );
-              })}
-              {remainingSeriesCount > 0 && (
-                <span className="font-tabular text-[9.5px] font-semibold text-[#78716C]">
-                  +{remainingSeriesCount}
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Editorial Headline Stat Readout */}
-          <div className="mt-3.5 border-l-2 border-[#12161D]/15 bg-[#FCFBF8] py-2 pr-2.5 pl-3 transition-colors group-hover:border-[#12161D]/55">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <span className="font-tabular text-[10.5px] font-semibold tracking-wide text-[#78716C]">
-                {indicator.headlineStat.year}年 予測レンジ
-              </span>
-              <span className="font-tabular text-[15.5px] font-bold tracking-tight text-[#12161D]">
-                {indicator.headlineStat.valueText}
-              </span>
-            </div>
-            <p className="mt-1 line-clamp-1 text-[11.5px] text-[#4B5563]">
-              {indicator.headlineStat.deltaText}
-            </p>
-          </div>
-        </div>
-
-        {/* Footer: Cited Journals + Gliding CTA */}
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#EFECE3] pt-3">
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-            {indicator.papers.slice(0, 2).map((paper) => (
-              <span
-                key={paper.id}
-                className="inline-flex max-w-[138px] items-center gap-1 truncate rounded border border-[#EAE5D9] bg-[#FAF8F3] px-2 py-0.5 font-tabular text-[10px] text-[#57534E]"
-                title={`${paper.venue} (${paper.year}) — ${paper.title}`}
-              >
-                <BookOpen className="h-2.5 w-2.5 shrink-0 text-[#8C8577]" />
-                <span className="truncate">{formatVenueShort(paper.venue, paper.year)}</span>
-              </span>
-            ))}
-            {indicator.papers.length > 2 && (
-              <span className="font-tabular text-[10px] font-semibold text-[#78716C]">
-                +{indicator.papers.length - 2}
-              </span>
+                <span className="font-semibold text-[#7a5a00]">調査選出</span>
+              </>
             )}
           </div>
 
-          <span className="inline-flex shrink-0 items-center gap-1 text-[11.5px] font-semibold text-[#12161D] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#1D4ED8]">
-            <span>詳細・論文</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </span>
+          {metaAttributes.length > 0 && (
+            <div className="flex flex-wrap items-center gap-x-2 text-[11px] font-medium text-[#6f87ad]">
+              {metaAttributes.slice(0, 2).map((attr) => (
+                <span key={attr}>{attr}</span>
+              ))}
+            </div>
+          )}
         </div>
+
+        {/* Title & Subtitle */}
+        <h3 className="display-heading mt-3 text-[18.5px] leading-[1.35] font-bold text-[#0a1a38] transition-colors group-hover:text-[#3d7be0]">
+          {indicator.title}
+        </h3>
+        <p className="mt-1.5 line-clamp-2 text-[13px] leading-[1.68] text-[#4b5e80]">
+          {indicator.subtitle}
+        </p>
+
+        {/* Chart Plate */}
+        <div className="mt-5 rounded-xl border border-[#dce6f4] bg-white px-3 pt-3 pb-2.5 transition-colors group-hover:border-[#c3d2ea]">
+          <div className="mb-1 flex items-center justify-between px-1 text-[10.5px] text-[#6f87ad]">
+            <span className="truncate font-medium">{indicator.yAxisLabel}</span>
+            <span className="font-tabular shrink-0">{indicator.unit}</span>
+          </div>
+
+          <SparklineChart indicator={indicator} />
+
+          {/* Compact Series Legend */}
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#dce6f4] px-1 pt-2">
+            {legendSeries.map((s) => {
+              const color = resolveSeriesColor(s);
+              const dashed = resolveSeriesDashed(s);
+              return (
+                <span
+                  key={s.id}
+                  className="inline-flex max-w-[46%] items-center gap-1.5 text-[10.5px] text-[#4b5e80]"
+                  title={s.label}
+                >
+                  <span
+                    className="inline-block h-0 w-3.5 shrink-0"
+                    style={{ borderTop: `2px ${dashed ? 'dashed' : 'solid'} ${color}` }}
+                  />
+                  <span className="truncate">{compactSeriesLabel(s.label)}</span>
+                </span>
+              );
+            })}
+            {remainingSeriesCount > 0 && (
+              <span className="font-tabular text-[10px] font-medium text-[#6f87ad]">
+                +{remainingSeriesCount}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Uniform Tinted Forecast Readout */}
+        <div className="mt-4 rounded-xl bg-[#f2f6fc] px-4 py-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+            <span className="font-tabular text-[11px] font-semibold text-[#6f87ad]">
+              {indicator.headlineStat.year}年推計
+            </span>
+            <span className="font-tabular text-[15px] font-bold tracking-tight text-[#0a1a38]">
+              {indicator.headlineStat.valueText}
+            </span>
+          </div>
+          <p className="mt-1 line-clamp-1 text-xs text-[#4b5e80]">
+            {indicator.headlineStat.deltaText}
+          </p>
+        </div>
+      </div>
+
+      {/* Footer: Cited Venues + CTA */}
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#dce6f4] pt-3.5">
+        <div
+          className="min-w-0 truncate font-tabular text-[11px] text-[#6f87ad]"
+          title={indicator.papers.map((p) => `${p.venue} (${p.year})`).join(' / ')}
+        >
+          {indicator.papers
+            .slice(0, 2)
+            .map((p) => formatVenueShort(p.venue, p.year))
+            .join(' · ')}
+          {indicator.papers.length > 2 ? ` +${indicator.papers.length - 2}` : ''}
+        </div>
+
+        <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#0a1a38] transition-colors group-hover:text-[#3d7be0]">
+          <span>詳細と論文</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+        </span>
       </div>
     </article>
   );

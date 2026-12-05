@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { BookOpenCheck, FileCheck2, GitCompare, Layers, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { AidbLogo } from './AidbLogo';
 
 interface MethodologyModalProps {
   onClose: () => void;
@@ -22,33 +23,28 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({ onClose }) =
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#12161D]/60 p-4 backdrop-blur-[3px]"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#0a1a38]/55 p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="methodology-modal-title"
     >
       <div
-        className="animate-modal-in relative my-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-[#D8D1C2] bg-white shadow-[0_28px_70px_-18px_rgba(18,22,29,0.45)]"
+        className="animate-modal-in relative my-auto w-full max-w-2xl overflow-hidden rounded-2xl border border-[#c3d2ea] bg-white"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Archival Ink Bar */}
-        <div className="h-[3px] w-full bg-[#12161D]" />
-
         {/* Header */}
-        <div className="border-b border-[#E4DFD3] bg-[#F6F4EE] px-6 py-4">
+        <div className="border-b border-[#c3d2ea] bg-[#f2f6fc] px-6 py-5">
           <div className="flex items-center justify-between gap-3">
-            <div>
-              <div className="font-tabular text-[10px] font-semibold tracking-[0.14em] text-[#78716C] uppercase">
-                EDITORIAL POLICY &amp; METHODOLOGY
-              </div>
-              <div className="mt-1 flex items-center gap-2">
-                <BookOpenCheck className="h-5 w-5 text-[#1D4ED8]" />
+            <div className="flex items-center gap-3">
+              <AidbLogo className="h-6 w-auto text-[#0a1a38]" aria-label="AIDB" />
+              <div>
+                <p className="text-[11px] font-semibold text-[#4b5e80]">AIDB編集方針</p>
                 <h2
                   id="methodology-modal-title"
-                  className="font-editorial text-lg font-bold text-[#12161D]"
+                  className="display-heading text-lg font-bold text-[#0a1a38]"
                 >
-                  編集方針・データ設計
+                  編集方針とデータ設計
                 </h2>
               </div>
             </div>
@@ -56,7 +52,7 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({ onClose }) =
               type="button"
               onClick={onClose}
               aria-label="閉じる"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDD6C7] bg-white text-[#57534E] transition-colors hover:border-[#12161D] hover:text-[#12161D]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#c3d2ea] bg-white text-[#4b5e80] transition-colors hover:border-[#0a1a38] hover:text-[#0a1a38]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -64,102 +60,83 @@ export const MethodologyModal: React.FC<MethodologyModalProps> = ({ onClose }) =
         </div>
 
         {/* Body */}
-        <div className="max-h-[76vh] space-y-6 overflow-y-auto p-6 text-sm leading-relaxed text-[#374151]">
-          {/* Section A */}
-          <div className="flex items-start gap-3.5">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#BFD3FA] bg-[#EDF3FE] text-[#1D4ED8]">
-              <FileCheck2 className="h-4 w-4" />
-            </div>
-            <div>
-              <h3 className="font-editorial font-bold text-[#12161D]">
-                1. 一次公表値からの再プロット原則（無断転載の回避）
-              </h3>
-              <p className="mt-1.5 text-[13.5px] leading-[1.8] text-[#4B5563]">
-                本サイトは査読論文や国際研究報告の図版（PDF・画像）を無断転載するのではなく、原論文の本文・表・補足資料・公開データリポジトリに公表された主要数値（ベンチマーク年・中央値・信頼区間等）を抽出し、統一的なビジュアル言語で再描画しています。すべてのグラフには原論文の書誌情報・DOI・リンクを明記しています。
-              </p>
-            </div>
-          </div>
+        <div className="max-h-[76vh] space-y-6 overflow-y-auto p-6 text-sm leading-[1.75] text-[#4b5e80]">
+          {/* Section 1 */}
+          <section>
+            <h3 className="text-[15px] font-bold text-[#0a1a38]">
+              一次公表値からの再描画
+            </h3>
+            <p className="mt-2 text-[13.5px] leading-[1.8]">
+              本サイトは査読論文や国際研究報告の本文、表、補足資料、公開データリポジトリに掲載された主要数値（ベンチマーク年、中央値、信頼区間）を抽出し、統一フォーマットで再描画しています。図版の転載は行わず、すべてのグラフに原論文の書誌情報、DOI、参照リンクを明記しています。
+            </p>
+          </section>
 
-          {/* Section B */}
-          <div className="flex items-start gap-3.5">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E4DFD3] bg-[#FAF8F3] text-[#12161D]">
-              <Layers className="h-4 w-4" />
-            </div>
-            <div className="w-full">
-              <h3 className="font-editorial font-bold text-[#12161D]">
-                2. グラフ記号の見方（実績・予測・不確実性バンド）
-              </h3>
-              <p className="mt-1.5 text-[13.5px] leading-[1.8] text-[#4B5563]">
-                異なる分野の論文を一目で比較できるよう、すべてのグラフで以下の視覚ルールを統一しています。
-              </p>
+          {/* Section 2 */}
+          <section className="border-t border-[#dce6f4] pt-6">
+            <h3 className="text-[15px] font-bold text-[#0a1a38]">
+              グラフ記号の統一ルール
+            </h3>
+            <p className="mt-2 text-[13.5px] leading-[1.8]">
+              異なる分野の論文を一目で比較できるよう、すべてのグラフで以下の線種と色を統一しています。
+            </p>
 
-              <div className="mt-3 grid grid-cols-1 gap-2.5 rounded-xl border border-[#E4DFD3] bg-[#FAF8F3] p-4 text-xs sm:grid-cols-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-7 border-t-[2.5px] border-solid border-[#1E293B]" />
-                  <span>
-                    <strong className="text-[#12161D]">実線（濃紺）</strong>：観測・統計の実績値
-                  </span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-7 border-t-[2.5px] border-dashed border-[#2563EB]" />
-                  <span>
-                    <strong className="text-[#12161D]">破線（青）</strong>：標準・ベースライン予測
-                  </span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-7 border-t-[2.5px] border-dashed border-[#D97706]" />
-                  <span>
-                    <strong className="text-[#12161D]">破線（琥珀）</strong>：別論文モデル / 過去予測
-                  </span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block h-3.5 w-7 rounded bg-[#2563EB]/20 ring-1 ring-[#2563EB]/30" />
-                  <span>
-                    <strong className="text-[#12161D]">半透明の帯</strong>：95%信頼区間・予測レンジ
-                  </span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-7 border-t-[2.5px] border-dashed border-[#059669]" />
-                  <span>
-                    <strong className="text-[#12161D]">破線（緑）</strong>：楽観・低排出シナリオ
-                  </span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-7 border-t-[2.5px] border-dashed border-[#DC2626]" />
-                  <span>
-                    <strong className="text-[#12161D]">破線（赤）</strong>：悲観・高排出シナリオ
-                  </span>
-                </div>
+            <div className="mt-3.5 grid grid-cols-1 gap-3 rounded-xl border border-[#dce6f4] bg-[#f2f6fc] p-4 text-xs sm:grid-cols-2">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-block w-7 border-t-[2.4px] border-solid border-[#0a1a38]" />
+                <span>
+                  <strong className="text-[#0a1a38]">実線（紺）</strong> 観測と統計の実績値
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <span className="inline-block w-7 border-t-[2.2px] border-dashed border-[#3d7be0]" />
+                <span>
+                  <strong className="text-[#0a1a38]">破線（青）</strong> ベースライン予測
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <span className="inline-block w-7 border-t-[2.1px] border-dashed border-[#b07d00]" />
+                <span>
+                  <strong className="text-[#0a1a38]">破線（黄土）</strong> 別論文モデルと過去予測
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <span className="inline-block h-3.5 w-7 rounded-sm border border-[#c3d2ea] bg-[#3d7be0]/15" />
+                <span>
+                  <strong className="text-[#0a1a38]">淡色帯</strong> 95%信頼区間と予測レンジ
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <span className="inline-block w-7 border-t-[2px] border-dashed border-[#1e6f78]" />
+                <span>
+                  <strong className="text-[#0a1a38]">破線（青緑）</strong> 楽観・低排出シナリオ
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <span className="inline-block w-7 border-t-[2px] border-dashed border-[#a63a3a]" />
+                <span>
+                  <strong className="text-[#0a1a38]">破線（臙脂）</strong> 悲観・高排出シナリオ
+                </span>
               </div>
             </div>
-          </div>
+          </section>
 
-          {/* Section C */}
-          <div className="flex items-start gap-3.5">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#F2D3A4] bg-[#FDF4E7] text-[#B45309]">
-              <GitCompare className="h-4 w-4" />
-            </div>
-            <div>
-              <h3 className="font-editorial font-bold text-[#12161D]">
-                3. 論文間の「ズレ」と前提条件の読み方
-              </h3>
-              <p className="mt-1.5 text-[13.5px] leading-[1.8] text-[#4B5563]">
-                科学的な未来予測は「予言」ではなく、「特定の前提条件（政策・技術学習曲線・出生率要因・物理フィードバック）を置いた場合に導かれる条件付き経路」です。本サイトでは単一の数値を鵜呑みにせず、複数論文のズレが生じる構造的理由を各詳細パネルの
-                <strong className="text-[#12161D]">「なぜ予測が分かれるのか」</strong>
-                欄で解説しています。また、1970〜2000年代の過去予測を現在の観測実績と突き合わせた
-                <strong className="text-[#12161D]">「過去予測の答え合わせ」</strong>
-                指標も収録しています。
-              </p>
-            </div>
-          </div>
+          {/* Section 3 */}
+          <section className="border-t border-[#dce6f4] pt-6">
+            <h3 className="text-[15px] font-bold text-[#0a1a38]">
+              論文間の差と前提条件の読み方
+            </h3>
+            <p className="mt-2 text-[13.5px] leading-[1.8]">
+              科学的な未来予測は、政策、技術の学習曲線、出生率の決定要因、物理フィードバックといった前提条件を置いたときに導かれる条件付きの経路です。各指標の詳細画面では、複数の査読論文で推計値が分かれる構造的な理由を「予測が分かれる理由」欄で整理しています。1970〜2000年代の過去予測を現在の観測実績と突き合わせた検証指標も収録しています。
+            </p>
+          </section>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end border-t border-[#E4DFD3] bg-[#F6F4EE] px-6 py-3.5">
+        <div className="flex items-center justify-end border-t border-[#dce6f4] bg-[#f2f6fc] px-6 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-[#12161D] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+            className="rounded-xl bg-[#0a1a38] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#16315e]"
           >
             閉じる
           </button>

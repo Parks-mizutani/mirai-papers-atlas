@@ -1,0 +1,276 @@
+[
+  {
+    "id": "extreme-heat-exposure-2100",
+    "category": "climate",
+    "categoryLabel": "気候・環境",
+    "title": "致死的暑熱ストレスにさらされる世界人口割合の推移予測(2000–2100)",
+    "subtitle": "Moraら(2017)の致死的暑熱日数予測とLentonら(2023)の気候ニッチ逸脱人口予測の比較",
+    "unit": "%(世界人口比)",
+    "yAxisLabel": "世界人口比(%)",
+    "logScale": false,
+    "forecastStartYear": 2017,
+    "horizonYear": 2100,
+    "headlineStat": {
+      "year": 2100,
+      "valueText": "48%〜74%",
+      "deltaText": "2000年比+18〜+44ポイント(RCP2.6対RCP8.5)"
+    },
+    "tags": [
+      "アンケート選出",
+      "シナリオ比較",
+      "複数論文比較",
+      "信頼区間あり"
+    ],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "Moraら(2017)は世界36か国164都市における783件の熱関連超過死亡事例を解析し、人間の体温調節限界を超える気温と湿度の致死的閾値に年間20日以上さらされる世界人口割合を推計した。2000年時点で既に約30%が該当しており、2100年には大幅な排出削減経路(RCP2.6)でも約48%、高排出経路(RCP8.5)では約74%へ拡大すると予測される。一方、Lentonら(2023)は歴史的な人類気候ニッチからの逸脱人口を評価し、現在約9%(6億人超)の逸脱割合が現行政策相当の約2.7°C温暖化では2080–2100年に22%〜39%(中心約33%)へ増え、1.5°C抑制で年平均気温29°C以上の前例のない暑熱への曝露人口が約5分の1に減ることを示した。",
+    "divergenceNote": "両論文で割合の水準が異なるのは暑熱指標の定義差による。Moraら(2017)は「気温と相対湿度の組み合わせで年間20日以上致死的閾値を超える地域」の人口比率を測るため、温帯の季節性熱波も含み2000年時点で約30%と高い水準になる。対照的にLentonら(2023)は「年平均気温(MAT)の歴史的人口分布に基づく気候ニッチからの逸脱」および「MAT29°C以上の通年極端高温」を基準とするため、現在約9%から2.7°C経路で22%〜39%へ推移する。",
+    "assumptions": [
+      "Moraら(2017)：1980–2014年の致死的熱波783事例から気温と湿度の経験的境界を導出し、CMIP5気候モデル群のRCP2.6・RCP4.5・RCP8.5経路で年間20日以上の超過日数を算出。",
+      "Lentonら(2023)：SSP2人口推計(今世紀末約95億人)を前提に、温暖化1.5°C経路と現行政策相当2.7°C経路で気候ニッチ外人口割合(22%〜39%)およびMAT29°C以上人口を比較。",
+      "両研究とも大規模な国境越え移住や屋外活動の完全な機械代替による人口分布の急変を織り込まない条件付き曝露評価。"
+    ],
+    "caveat": "Moraら(2017)の2000年値(約30%)および2100年公表値(RCP2.6で約48%、RCP8.5で約74%)、ならびにLentonら(2023)の現在値(約9%、6億人超)・2080–2100年現行政策2.7°C経路の気候ニッチ外人口幅(22%〜39%、中心約33%)・1.5°C経路におけるMAT29°C以上人口の約5分の1への抑制(約4±2%)は原典公表値に基づく。MoraらのRCP4.5中間軌道および2010–2090年の10年刻み中間点は公表シナリオ軌道に沿って滑らかに補間している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Global risk of deadly heat",
+        "authors": "Mora, C., Dousset, B., Caldwell, I. R., et al.",
+        "year": 2017,
+        "venue": "Nature Climate Change",
+        "peerReviewed": true,
+        "doi": "10.1038/nclimate3322",
+        "url": "https://doi.org/10.1038/nclimate3322",
+        "methodTag": "気温・湿度閾値モデル(CMIP5)",
+        "keyAssumption": "164都市783件の致死的熱波データから気温・湿度の致死的境界を定義し、RCPシナリオ別に年間20日以上の曝露人口比率を算出。"
+      },
+      {
+        "id": "p2",
+        "title": "Quantifying the human cost of global warming",
+        "authors": "Lenton, T. M., Xu, C., Abrams, J. F., et al.",
+        "year": 2023,
+        "venue": "Nature Sustainability",
+        "peerReviewed": true,
+        "doi": "10.1038/s41893-023-01132-6",
+        "url": "https://doi.org/10.1038/s41893-023-01132-6",
+        "methodTag": "人類気候ニッチ空間解析",
+        "keyAssumption": "歴史的人口密度と年平均気温の分布から気候ニッチを定義し、1.5°C抑制時と現行政策2.7°C到達時のニッチ外人口・MAT29°C以上曝露人口を比較。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s_mora_rcp26",
+        "label": "Moraら(2017)RCP2.6(大幅排出削減・致死的暑熱20日以上)",
+        "paperId": "p1",
+        "kind": "optimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2000, "value": 30.0 },
+          { "year": 2010, "value": 32.0 },
+          { "year": 2020, "value": 34.5 },
+          { "year": 2030, "value": 37.5 },
+          { "year": 2040, "value": 40.5 },
+          { "year": 2050, "value": 43.0 },
+          { "year": 2060, "value": 44.8 },
+          { "year": 2070, "value": 46.2 },
+          { "year": 2080, "value": 47.0 },
+          { "year": 2090, "value": 47.6 },
+          { "year": 2100, "value": 48.0 }
+        ]
+      },
+      {
+        "id": "s_mora_rcp45",
+        "label": "Moraら(2017)RCP4.5(中間安定化経路・補間)",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2000, "value": 30.0 },
+          { "year": 2010, "value": 32.5 },
+          { "year": 2020, "value": 35.5 },
+          { "year": 2030, "value": 39.0 },
+          { "year": 2040, "value": 43.0 },
+          { "year": 2050, "value": 47.0 },
+          { "year": 2060, "value": 50.5 },
+          { "year": 2070, "value": 53.5 },
+          { "year": 2080, "value": 56.0 },
+          { "year": 2090, "value": 58.0 },
+          { "year": 2100, "value": 59.5 }
+        ]
+      },
+      {
+        "id": "s_mora_rcp85",
+        "label": "Moraら(2017)RCP8.5(高排出経路・致死的暑熱20日以上)",
+        "paperId": "p1",
+        "kind": "pessimistic",
+        "dashed": true,
+        "points": [
+          { "year": 2000, "value": 30.0 },
+          { "year": 2010, "value": 33.0 },
+          { "year": 2020, "value": 36.8 },
+          { "year": 2030, "value": 41.5 },
+          { "year": 2040, "value": 46.8 },
+          { "year": 2050, "value": 52.5 },
+          { "year": 2060, "value": 58.0 },
+          { "year": 2070, "value": 63.2 },
+          { "year": 2080, "value": 67.5 },
+          { "year": 2090, "value": 71.0 },
+          { "year": 2100, "value": 74.0 }
+        ]
+      },
+      {
+        "id": "s_lenton_27c",
+        "label": "Lentonら(2023)現行政策2.7°C・気候ニッチ外人口(不確実性幅)",
+        "paperId": "p2",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2020, "value": 9.0, "low": 8.0, "high": 10.0 },
+          { "year": 2030, "value": 12.0, "low": 9.5, "high": 15.0 },
+          { "year": 2040, "value": 15.5, "low": 11.5, "high": 20.0 },
+          { "year": 2050, "value": 19.5, "low": 13.5, "high": 25.0 },
+          { "year": 2060, "value": 23.5, "low": 16.0, "high": 29.5 },
+          { "year": 2070, "value": 27.5, "low": 18.5, "high": 33.5 },
+          { "year": 2080, "value": 30.5, "low": 20.5, "high": 36.5 },
+          { "year": 2090, "value": 33.0, "low": 22.0, "high": 39.0 },
+          { "year": 2100, "value": 33.0, "low": 22.0, "high": 39.0 }
+        ]
+      },
+      {
+        "id": "s_lenton_15c",
+        "label": "Lentonら(2023)1.5°C目標・MAT29°C以上曝露人口(不確実性幅)",
+        "paperId": "p2",
+        "kind": "alternative_paper",
+        "color": "#7C3AED",
+        "dashed": true,
+        "points": [
+          { "year": 2020, "value": 1.0, "low": 0.5, "high": 1.5 },
+          { "year": 2030, "value": 1.6, "low": 0.8, "high": 2.5 },
+          { "year": 2040, "value": 2.3, "low": 1.1, "high": 3.5 },
+          { "year": 2050, "value": 3.0, "low": 1.4, "high": 4.5 },
+          { "year": 2060, "value": 3.5, "low": 1.7, "high": 5.2 },
+          { "year": 2070, "value": 3.8, "low": 1.9, "high": 5.7 },
+          { "year": 2080, "value": 4.0, "low": 2.0, "high": 6.0 },
+          { "year": 2090, "value": 4.0, "low": 2.0, "high": 6.0 },
+          { "year": 2100, "value": 4.0, "low": 2.0, "high": 6.0 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "global-myopia-prevalence-2050",
+    "category": "demographics",
+    "categoryLabel": "人口・医療",
+    "title": "世界の近視と強度近視の人口割合予測(2000–2050)",
+    "subtitle": "Holdenら(2016)の全年齢近視・強度近視予測とLiangら(2024)の小児・思春期メタ分析の比較",
+    "unit": "%(人口比)",
+    "yAxisLabel": "人口割合(%)",
+    "logScale": false,
+    "forecastStartYear": 2020,
+    "horizonYear": 2050,
+    "headlineStat": {
+      "year": 2050,
+      "valueText": "49.8%(近視) / 9.8%(強度近視)",
+      "deltaText": "2000年比 近視+26.9ポイント・強度近視約3.6倍"
+    },
+    "tags": [
+      "アンケート選出",
+      "複数論文比較",
+      "信頼区間あり"
+    ],
+    "hasMultiPaperComparison": true,
+    "hasUncertaintyBand": true,
+    "hasRetrospective": false,
+    "summary": "Holdenら(2016)が145研究・約210万人を統合したメタ分析では、世界の近視有病率は2000年の22.9%(約14.1億人)から2020年に33.9%へ上昇し、2050年には世界人口の約半数にあたる49.8%(約47.6億人、95%信頼区間43.4%–55.7%)に達すると予測された。失明リスクの高い強度近視も2000年の2.7%(約1.63億人)から2020年に5.2%、2050年に9.8%(約9.38億人、95%信頼区間5.7%–19.4%)へ急増する。さらに50か国276研究・541万人超を解析したLiangら(2024)は、小児・思春期の近視率が1990年の24.32%から2023年に35.81%へ上昇し、2050年には39.80%(7.4億人超)に達する見通しを示した。",
+    "divergenceNote": "Holdenら(2016)は全年齢の世界人口を対象に2050年49.8%と予測するのに対し、Liangら(2024)は小児・思春期集団に対象を絞った時系列モデルで2040年36.59%、2050年39.80%を算出している。若年層はすでに東アジアや都市部を中心に高水準へ達しており、コホート効果が成人に波及する全年齢予測のほうが2050年時点の上昇幅が大きくなる。",
+    "assumptions": [
+      "Holdenら(2016)：近視を等価球面度数-0.50D以下、強度近視を-5.00D以下と定義し、都市化や教育環境の変化を含む過去トレンドを2050年まで外挿。",
+      "Liangら(2024)：6大陸50か国の小児・思春期調査(1990–2023年)を統合し、COVID-19パンデミック後の近視加速を含めて2040年・2050年を予測。",
+      "両研究とも点眼薬・特殊眼鏡・屋外活動拡大などの大規模公衆衛生介入が世界全体で劇的に普及するシナリオは含まない。"
+    ],
+    "caveat": "Holdenら(2016)の2000–2050年10年刻み中央値(近視22.9%・28.3%・33.9%・39.9%・45.2%・49.8%、強度近視2.7%・4.0%・5.2%・6.6%・8.2%・9.8%)、2000年と2050年の95%信頼区間(近視15.2–31.5%と43.4–55.7%、強度近視1.4–6.3%と5.7–19.4%)、およびLiangら(2024)の全点(1990年24.32%[15.23–33.40%]、2023年35.81%[31.70–39.91%]、2040年36.59%、2050年39.80%)は原典公表値に基づく。Holdenらの中間年2010–2040年の信頼区間上下限のみ2000年値と2050年値の間を滑らかに補間している。",
+    "papers": [
+      {
+        "id": "p1",
+        "title": "Global Prevalence of Myopia and High Myopia and Temporal Trends from 2000 through 2050",
+        "authors": "Holden, B. A., Fricke, T. R., Wilson, D. A., et al.",
+        "year": 2016,
+        "venue": "Ophthalmology",
+        "peerReviewed": true,
+        "doi": "10.1016/j.ophtha.2016.01.006",
+        "url": "https://doi.org/10.1016/j.ophtha.2016.01.006",
+        "methodTag": "系統的レビュー・メタ分析(145研究)",
+        "keyAssumption": "世界145研究・約210万人の屈折異常データを年齢・都市・地域別に統合し、2000–2050年の近視(-0.50D以下)および強度近視(-5.00D以下)を推計。"
+      },
+      {
+        "id": "p2",
+        "title": "Global prevalence, trend and projection of myopia in children and adolescents from 1990 to 2050: a comprehensive systematic review and meta-analysis",
+        "authors": "Liang, J., Pu, Y., Chen, J., et al.",
+        "year": 2024,
+        "venue": "British Journal of Ophthalmology",
+        "peerReviewed": true,
+        "doi": "10.1136/bjo-2024-325427",
+        "url": "https://doi.org/10.1136/bjo-2024-325427",
+        "methodTag": "小児・思春期メタ分析(276研究)",
+        "keyAssumption": "50か国276研究・541万人超の小児・思春期データを時系列解析し、パンデミック後の推移を含む2050年までの有病率を予測。"
+      }
+    ],
+    "series": [
+      {
+        "id": "s_holden_myopia",
+        "label": "世界全体・近視(Holdenら2016・95%CI)",
+        "paperId": "p1",
+        "kind": "baseline",
+        "dashed": true,
+        "points": [
+          { "year": 2000, "value": 22.9, "low": 15.2, "high": 31.5 },
+          { "year": 2010, "value": 28.3, "low": 20.3, "high": 36.6 },
+          { "year": 2020, "value": 33.9, "low": 25.8, "high": 41.8 },
+          { "year": 2030, "value": 39.9, "low": 31.8, "high": 46.8 },
+          { "year": 2040, "value": 45.2, "low": 37.6, "high": 51.5 },
+          { "year": 2050, "value": 49.8, "low": 43.4, "high": 55.7 }
+        ]
+      },
+      {
+        "id": "s_holden_high_myopia",
+        "label": "世界全体・強度近視(Holdenら2016・95%CI)",
+        "paperId": "p1",
+        "kind": "pessimistic",
+        "color": "#7C3AED",
+        "dashed": true,
+        "points": [
+          { "year": 2000, "value": 2.7, "low": 1.4, "high": 6.3 },
+          { "year": 2010, "value": 4.0, "low": 2.1, "high": 8.5 },
+          { "year": 2020, "value": 5.2, "low": 2.9, "high": 11.0 },
+          { "year": 2030, "value": 6.6, "low": 3.7, "high": 13.7 },
+          { "year": 2040, "value": 8.2, "low": 4.7, "high": 16.5 },
+          { "year": 2050, "value": 9.8, "low": 5.7, "high": 19.4 }
+        ]
+      },
+      {
+        "id": "s_liang_children_hist",
+        "label": "小児・思春期・実績推計(Liangら2024・95%CI)",
+        "paperId": "p2",
+        "kind": "historical",
+        "dashed": false,
+        "points": [
+          { "year": 1990, "value": 24.32, "low": 15.23, "high": 33.40 },
+          { "year": 2023, "value": 35.81, "low": 31.70, "high": 39.91 }
+        ]
+      },
+      {
+        "id": "s_liang_children_proj",
+        "label": "小児・思春期・将来予測(Liangら2024)",
+        "paperId": "p2",
+        "kind": "alternative_paper",
+        "dashed": true,
+        "points": [
+          { "year": 2023, "value": 35.81 },
+          { "year": 2040, "value": 36.59 },
+          { "year": 2050, "value": 39.80 }
+        ]
+      }
+    ]
+  }
+]

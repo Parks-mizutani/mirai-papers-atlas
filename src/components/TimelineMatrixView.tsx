@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ArrowUpRight, GitCompare, History, Layers } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { ForecastIndicator } from '../types/forecast';
 import { CATEGORY_MAP } from '../utils/categories';
 import { SparklineChart } from './SparklineChart';
@@ -43,28 +43,27 @@ export const TimelineMatrixView: React.FC<TimelineMatrixViewProps> = ({
   }, [globalSpan]);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#E4DFD3] bg-white shadow-[0_6px_20px_-14px_rgba(18,22,29,0.14)]">
+    <div className="overflow-hidden rounded-2xl border border-[#c3d2ea] bg-white">
       {/* Matrix Header */}
-      <div className="hidden grid-cols-[minmax(250px,1.55fr)_190px_minmax(230px,1.35fr)_160px_84px] items-center gap-4 border-b border-[#DDD6C7] bg-[#FAF8F3] px-5 py-3 text-[11px] font-semibold tracking-wide text-[#78716C] uppercase lg:grid">
-        <div>指標・分野</div>
-        <div>トレンド概形</div>
-        <div>
-          <div className="flex items-center justify-between gap-2">
-            <span>実績 〜 予測ホライズン</span>
-            <span className="inline-flex items-center gap-1.5 font-tabular text-[10px] font-semibold text-[#B45309]">
-              <span className="h-2 w-0.5 rounded-full bg-[#B45309]" />
-              {PRESENT_YEAR} 現在
-            </span>
-          </div>
+      <div className="hidden grid-cols-[minmax(240px,1.55fr)_190px_minmax(220px,1.35fr)_165px_76px] items-center gap-4 border-b border-[#c3d2ea] bg-[#f2f6fc] px-6 py-3.5 text-xs font-semibold text-[#4b5e80] lg:grid">
+        <div>指標と分野</div>
+        <div>推移の概形</div>
+        <div className="flex items-center justify-between gap-2">
+          <span>実績と予測対象年</span>
+          <span className="inline-flex items-center gap-1.5 font-tabular text-[11px] font-semibold text-[#7a5a00]">
+            <span className="h-2.5 w-0.5 bg-[#e6a700]" />
+            {PRESENT_YEAR}年現在
+          </span>
         </div>
-        <div className="text-right">代表予測値</div>
+        <div className="text-right">代表推計</div>
         <div className="text-right">論文数</div>
       </div>
 
       {/* Rows */}
-      <div className="divide-y divide-[#EFECE3]">
+      <div className="divide-y divide-[#dce6f4]">
         {indicators.map((ind) => {
           const cat = CATEGORY_MAP[ind.category];
+          const isSurveySelected = ind.tags.includes('アンケート選出');
           let indMinYear = ind.forecastStartYear;
           let indMaxYear = ind.horizonYear;
           for (const s of ind.series) {
@@ -90,118 +89,122 @@ export const TimelineMatrixView: React.FC<TimelineMatrixViewProps> = ({
                   onSelect(ind);
                 }
               }}
-              className="group grid cursor-pointer grid-cols-1 items-center gap-3 px-5 py-4 transition-colors hover:bg-[#FAF8F3] lg:grid-cols-[minmax(250px,1.55fr)_190px_minmax(230px,1.35fr)_160px_84px] lg:gap-4"
+              className="group grid cursor-pointer grid-cols-1 items-center gap-3.5 px-6 py-4.5 transition-colors hover:bg-[#f2f6fc] focus:outline-none focus-visible:bg-[#f2f6fc] lg:grid-cols-[minmax(240px,1.55fr)_190px_minmax(220px,1.35fr)_165px_76px] lg:gap-4"
             >
-              {/* Col 1: Title & Badges */}
+              {/* Col 1: Title & Unboxed Meta */}
               <div className="min-w-0">
-                <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${cat.badgeBg} ${cat.badgeText} ${cat.badgeBorder}`}
-                  >
-                    <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: cat.accentDot }}
-                    />
-                    {ind.categoryLabel}
+                <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-[#6f87ad]">
+                  <span className="font-semibold text-[#0a1a38]">
+                    {cat?.label ?? ind.categoryLabel}
                   </span>
                   {ind.hasRetrospective && (
-                    <span className="inline-flex items-center gap-0.5 rounded border border-[#F2D3A4] bg-[#FDF4E7] px-1.5 py-0.5 text-[9.5px] font-bold text-[#92400E]">
-                      <History className="h-2.5 w-2.5" />
-                      答え合わせ
-                    </span>
+                    <>
+                      <span className="text-[#c3d2ea]" aria-hidden="true">
+                        ·
+                      </span>
+                      <span>過去予測検証</span>
+                    </>
                   )}
                   {ind.hasMultiPaperComparison && (
-                    <GitCompare className="h-3 w-3 text-[#1D4ED8]" aria-label="複数論文比較" />
+                    <>
+                      <span className="text-[#c3d2ea]" aria-hidden="true">
+                        ·
+                      </span>
+                      <span>複数論文</span>
+                    </>
                   )}
-                  {ind.hasUncertaintyBand && (
-                    <Layers className="h-3 w-3 text-[#8C8577]" aria-label="信頼区間あり" />
+                  {isSurveySelected && (
+                    <>
+                      <span className="text-[#c3d2ea]" aria-hidden="true">
+                        ·
+                      </span>
+                      <span className="font-semibold text-[#7a5a00]">調査選出</span>
+                    </>
                   )}
                 </div>
-                <div className="font-editorial text-[14.5px] leading-snug font-bold text-[#12161D] transition-colors group-hover:text-[#1D4ED8]">
+                <div className="display-heading text-[15px] leading-snug font-bold text-[#0a1a38] transition-colors group-hover:text-[#3d7be0]">
                   {ind.title}
                 </div>
-                <div className="mt-0.5 line-clamp-1 text-xs text-[#6B7280]">{ind.subtitle}</div>
+                <div className="mt-0.5 line-clamp-1 text-xs text-[#4b5e80]">{ind.subtitle}</div>
               </div>
 
               {/* Col 2: Compact Sparkline */}
-              <div className="hidden rounded-md border border-[#ECE7DC] bg-[#FCFBF8] px-1.5 py-1 lg:block">
+              <div className="hidden rounded-lg border border-[#dce6f4] bg-white px-2 py-1 lg:block">
                 <SparklineChart indicator={ind} compact />
               </div>
 
-              {/* Col 3: Temporal Horizon Bar with 2026 Present Guide */}
+              {/* Col 3: Temporal Horizon Bar */}
               <div>
-                <div className="relative h-7 w-full rounded-md border border-[#ECE7DC] bg-[#F6F4EE]/85">
-                  {/* Tick reference hairlines */}
+                <div className="relative h-7 w-full rounded-lg border border-[#dce6f4] bg-[#f2f6fc]">
                   {markerYears.map((yr) => (
                     <span
                       key={yr}
-                      className="absolute top-0 bottom-0 w-px bg-[#E4DFD3]"
+                      className="absolute top-0 bottom-0 w-px bg-[#dce6f4]"
                       style={{ left: `${toPct(yr)}%` }}
                     />
                   ))}
 
-                  {/* Present year (2026) vertical guide line */}
+                  {/* Present year vertical guide line */}
                   <span
-                    className="pointer-events-none absolute top-0 bottom-0 z-10 w-[1.5px] bg-[#B45309]/70"
+                    className="pointer-events-none absolute top-0 bottom-0 z-10 w-[1.5px] bg-[#e6a700]"
                     style={{ left: `${presentPct}%` }}
-                    title={`現在 (${PRESENT_YEAR}年)`}
+                    title={`${PRESENT_YEAR}年現在`}
                   />
 
-                  {/* Historical segment */}
+                  {/* Historical segment (AIDB Navy) */}
                   {splitPos > histLeft && (
                     <div
-                      className="absolute top-2.5 h-2 rounded-l bg-[#12161D]/80"
+                      className="absolute top-2.5 h-2 rounded-l bg-[#0a1a38]"
                       style={{
                         left: `${histLeft}%`,
                         width: `${Math.max(1.2, splitPos - histLeft)}%`,
                       }}
-                      title={`実績期間: ${indMinYear}–${ind.forecastStartYear}`}
+                      title={`実績期間 ${indMinYear}–${ind.forecastStartYear}`}
                     />
                   )}
 
-                  {/* Forecast segment */}
+                  {/* Forecast segment (AIDB Accent Blue) */}
                   {endPos > splitPos && (
                     <div
-                      className="absolute top-2.5 h-2 rounded-r opacity-85"
+                      className="absolute top-2.5 h-2 rounded-r bg-[#3d7be0]"
                       style={{
                         left: `${splitPos}%`,
                         width: `${Math.max(1.2, endPos - splitPos)}%`,
-                        backgroundColor: cat.accentBarHex,
                       }}
-                      title={`予測期間: ${ind.forecastStartYear}–${indMaxYear}`}
+                      title={`予測期間 ${ind.forecastStartYear}–${indMaxYear}`}
                     />
                   )}
 
                   {/* Split transition marker */}
                   <div
-                    className="absolute top-2 z-10 h-3 w-1 rounded-full bg-white ring-1 ring-[#12161D]/70"
+                    className="absolute top-2 z-10 h-3 w-1 rounded-sm bg-white ring-1 ring-[#0a1a38]"
                     style={{ left: `calc(${splitPos}% - 2px)` }}
                   />
                 </div>
-                <div className="mt-1 flex justify-between font-tabular text-[10px] text-[#78716C]">
+                <div className="mt-1 flex justify-between font-tabular text-[10.5px] text-[#6f87ad]">
                   <span>{indMinYear}</span>
-                  <span className="font-semibold text-[#12161D]">
-                    予測 〜{ind.horizonYear}年
+                  <span className="font-semibold text-[#0a1a38]">
+                    {ind.horizonYear}年まで
                   </span>
                 </div>
               </div>
 
               {/* Col 4: Headline Stat */}
               <div className="flex items-baseline justify-between lg:block lg:text-right">
-                <div className="font-tabular text-[10.5px] font-medium text-[#78716C]">
+                <div className="font-tabular text-[11px] font-medium text-[#6f87ad]">
                   {ind.headlineStat.year}年
                 </div>
-                <div className="font-tabular text-[13.5px] font-bold text-[#12161D]">
+                <div className="font-tabular text-[13.5px] font-bold text-[#0a1a38]">
                   {ind.headlineStat.valueText}
                 </div>
               </div>
 
               {/* Col 5: Papers Count + Action */}
-              <div className="flex items-center justify-between lg:justify-end lg:gap-2">
-                <span className="font-tabular text-xs font-semibold text-[#4B5563]">
+              <div className="flex items-center justify-between lg:justify-end lg:gap-1.5">
+                <span className="font-tabular text-xs font-semibold text-[#4b5e80]">
                   {ind.papers.length}本
                 </span>
-                <ArrowUpRight className="h-4 w-4 text-[#8C8577] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1D4ED8]" />
+                <ArrowUpRight className="h-4 w-4 text-[#6f87ad] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#3d7be0]" />
               </div>
             </div>
           );
